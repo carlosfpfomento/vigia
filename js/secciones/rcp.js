@@ -1,4 +1,4 @@
-/* js/secciones/rcp.js */
+
 function renderRcp(){
   setHead("RCP", screenMode.desc);
   renderGeneric(["Tutorial", "DEA + Heimlich", "A jugar"], function(o){
@@ -38,3 +38,4 @@ function renderPerson(){
   optsEl.appendChild(grid);
   setOpt(3, false);
 }
+

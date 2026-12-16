@@ -1,5 +1,4 @@
-/* js/secciones/equipo-info.js
-   ================= Información de la app (texto completo) ================= */
+
 function appInfoText(){
   var lines = [];
   lines.push("VIGÍA — prevención y primeros auxilios");
@@ -32,8 +31,13 @@ function appInfoText(){
   lines.push("   vestuarios, obra, taller, almacén, oficina y hospital — con tu personaje");
   lines.push("   andando, NPC con diálogos, misiones en cadena, preguntas tipo test de");
   lines.push("   riesgos y primeros auxilios, cofres con equipo, puntos de guardado,");
-  lines.push("   puertas que se abren con cada sello y certificado final. Flechas/WASD");
-  lines.push("   y E en PC; cruceta y botón A en móvil).");
+  lines.push("   puertas que se abren con cada sello y certificado final. Todo en");
+  lines.push("   pixel art estilo Undertale con los sprites de Carlos y assets");
+  lines.push("   propios: casas, árboles, cofres, herramientas, agua y lava con");
+  lines.push("   puentes, muebles interactuables, historia por capítulos, menú de");
+  lines.push("   pausa, pantalla de misiones y equipo, estela guía, pantalla");
+  lines.push("   completa y musiquita RPG chiptune por zona. Flechas/WASD y E en");
+  lines.push("   PC; cruceta y botón A en móvil).");
   lines.push("4) TIPO TEST — Un solo test con los modos dentro: Rápida (5), Completa (10,");
   lines.push("   nota sobre 10), Contrarreloj (2 minutos) y Repasar falladas.");
   lines.push("5) EQUIPO — Personal y Para clase. Personal: pantalla dividida en paneles");
@@ -49,3 +53,4 @@ function appInfoText(){
   lines.push("   completa y menú de inicio: Clásico Smash, Diagonal o Mosaico, con vista previa).");
   return lines.join("\n");
 }
+

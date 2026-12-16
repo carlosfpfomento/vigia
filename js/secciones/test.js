@@ -1,5 +1,4 @@
-/* js/secciones/test.js
-   ---- Tipo test: modos dentro, preguntas de verdad ---- */
+
 var QUESTIONS = [
   {q:"Una señal azul y redonda significa…", c:["Prohibido","Obligatorio","Peligro","Salida"], a:1,
    why:"Azul = obligatorio: haz lo que dibuja."},
@@ -190,3 +189,4 @@ function renderTestFlow(){
     }, 1000);
   }
 }
+

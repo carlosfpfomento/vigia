@@ -1,5 +1,4 @@
-/* js/secciones/tutorial-escenas.js
-   ---- Escenas grandes del tutorial (dibujo propio, a pantalla) ---- */
+
 function tutSceneWrap(inner, c1, c2){
   var body = '' +
     '<defs><linearGradient id="tutBg" x1="0" y1="0" x2="0" y2="1">' +
@@ -185,3 +184,4 @@ function quizStep(visual, h, choices, answer, ok, bad){
   return {visual:function(){ return tutScene(visual); }, h:h, p:"Toca la respuesta correcta.",
     quiz:{choices:choices, answer:answer, ok:ok, bad:bad}};
 }
+

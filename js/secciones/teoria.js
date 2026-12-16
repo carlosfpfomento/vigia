@@ -1,4 +1,4 @@
-/* js/secciones/teoria.js */
+
 function renderTeoria(){
   setHead("Teoría", screenMode.desc);
   renderGeneric(["Paso a paso", "A practicar"], function(o){

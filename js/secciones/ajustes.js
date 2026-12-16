@@ -1,5 +1,4 @@
-/* js/secciones/ajustes.js
-   ---- Ajustes: Galería (personaje + muebles) y básicos, juntados ---- */
+
 function renderAjustes(){
   setHead("Ajustes", screenMode.desc);
   optsEl.className = "opts";
@@ -272,3 +271,4 @@ function renderTutorial(){
   registerOpt(nextBtn);
   setOpt(optEls.length - 1, false);
 }
+

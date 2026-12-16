@@ -1,5 +1,4 @@
-/* js/secciones/rcp-contenido.js
-   ---- RCP: Aprende (tutorial + práctica) y Emergencias (DEA + Heimlich) ---- */
+
 function personPickerStep(){
   return {
     guide:false,
@@ -126,3 +125,4 @@ function emergenciasChapters(){
     ]}
   ];
 }
+

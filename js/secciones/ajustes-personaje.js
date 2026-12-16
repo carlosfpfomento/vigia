@@ -1,5 +1,4 @@
-/* js/secciones/ajustes-personaje.js
-   ---- Personaje pixel art: diseño conceptual de Carlos ---- */
+
 var CHAR_DIRS = ["frente","derecha","espalda","izquierda"];
 var CHAR_LABEL = {frente:"De frente", derecha:"De lado · derecha", espalda:"De espalda", izquierda:"De lado · izquierda"};
 var charDir = "frente", charWalking = true, charFrame = 0, charDoorOpen = false;
@@ -15,10 +14,10 @@ var CP = {out:"#16202e",skin:"#f4c69a",skinD:"#dd9a68",cheek:"#ff9d8a",hair:"#33
   pants:"#50657c",pantsD:"#3a4c61",knee:"#24344a",boot:"#232a33",bootToe:"#ffb300",
   glove:"#9a7358",gloveD:"#6d4c41",tool:"#cfd8dc",belt:"#263238"};
 function px(x,y,w,h,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'; }
-var CHAR_IMG = {frente:"../../assets/imagen-02-5845eb22eb.png", izquierda:"../../assets/imagen-03-db4b65e340.png",
-  espalda:"../../assets/imagen-04-53ed677994.png", derecha:"../../assets/imagen-05-bd55dcfded.png"};
-var MINI_IMG = {frente:"../../assets/imagen-06-e5937ca3db.png", izquierda:"../../assets/imagen-07-c628d318d5.png",
-  espalda:"../../assets/imagen-08-37da56f3ac.png", derecha:"../../assets/imagen-09-22a9d26f88.png"};
+var CHAR_IMG = {frente:"assets/imagen-708fd52337.png", izquierda:"assets/imagen-33b611cd41.png",
+  espalda:"assets/imagen-54b0ac28ff.png", derecha:"assets/imagen-a691fe2245.png"};
+var MINI_IMG = {frente:"assets/imagen-fee1036b3d.png", izquierda:"assets/imagen-0d4383a42a.png",
+  espalda:"assets/imagen-0c17eee434.png", derecha:"assets/imagen-60dbfe5710.png"};
 function miniImg(dir){
   return '<img loading="lazy" decoding="async" src="' + MINI_IMG[dir] + '" alt="" draggable="false">';
 }
@@ -77,21 +76,21 @@ function renderPersonaje(){
     '<div class="char-stage" id="charStage">' +
       '<div class="char-floor"></div>' +
       '<img loading="lazy" decoding="async" class="taquilla' + (charDoorOpen ? " open" : "") + '" id="saveDoor" ' +
-        'src="assets/taquilla-' + (charDoorOpen ? "abierta" : "cerrada") + '.png" ' +
+        'src="' + (charDoorOpen ? "assets/imagen-5066124c84.png" : "assets/imagen-d5bd7d1ac6.png") + '" ' +
         'alt="Taquilla pixel art ' + (charDoorOpen ? "abierta" : "cerrada") + ', punto de guardado" draggable="false">' +
-      '<img loading="lazy" decoding="async" class="tarjeta-img" id="examCard" src="../../assets/imagen-10-83e4638754.png" ' +
+      '<img loading="lazy" decoding="async" class="tarjeta-img" id="examCard" src="assets/imagen-62d71b694d.png" ' +
         'alt="Tarjeta de examen pixel art" draggable="false">' +
       '<div class="guantes" aria-hidden="true">' +
-        '<img loading="lazy" decoding="async" src="../../assets/imagen-11-1a87c6376f.png" alt="" draggable="false">' +
-        '<img loading="lazy" decoding="async" src="../../assets/imagen-12-12ad58aa97.png" alt="" draggable="false"></div>' +
+        '<img loading="lazy" decoding="async" src="assets/imagen-45083e5280.png" alt="" draggable="false">' +
+        '<img loading="lazy" decoding="async" src="assets/imagen-b3065f3ba3.png" alt="" draggable="false"></div>' +
       '<div class="char-shadow"></div>' +
       '<div class="char-sprite" id="charSprite"></div>' +
       '<div class="equip-panel" id="equipPanel"><h3>Equipo por piezas</h3><div class="equip-grid">' +
-        [["equipo-casco","Casco"],["equipo-casco-lado","Casco de lado"],
-         ["equipo-cabeza","Gafas y pañuelo"],["equipo-chaqueta","Chaqueta"],
-         ["equipo-chaqueta-espalda","Chaqueta espalda"],["equipo-pantalon","Pantalón y rodilleras"],
-         ["equipo-bota","Bota"],["equipo-escudo","Escudo / red"]].map(function(p){
-          return '<div class="equip-item"><img src="assets/' + p[0] + '.png" alt="' + p[1] +
+        [["assets/imagen-a98150acdb.png","Casco"],["assets/imagen-4a94e92d91.png","Casco de lado"],
+         ["assets/imagen-c7b24e1569.png","Gafas y pañuelo"],["assets/imagen-a52dc96ba0.png","Chaqueta"],
+         ["assets/imagen-3137e8d6f2.png","Chaqueta espalda"],["assets/imagen-a7bf7799ca.png","Pantalón y rodilleras"],
+         ["assets/imagen-7d34a6945b.png","Bota"],["assets/imagen-d5050887bf.png","Escudo / red"]].map(function(p){
+          return '<div class="equip-item"><img src="' + p[0] + '" alt="' + p[1] +
             ' pixel art" draggable="false"><b>' + p[1] + '</b></div>';
         }).join("") +
       '</div></div>' +
@@ -136,7 +135,7 @@ function renderPersonaje(){
   function paintDoor(){
     var d = document.getElementById("saveDoor");
     if(d){
-      d.src = "assets/taquilla-" + (charDoorOpen ? "abierta" : "cerrada") + ".png";
+      d.src = charDoorOpen ? "assets/imagen-5066124c84.png" : "assets/imagen-d5bd7d1ac6.png";
       d.classList.toggle("open", charDoorOpen);
       d.alt = "Taquilla pixel art " + (charDoorOpen ? "abierta" : "cerrada") + ", punto de guardado";
     }
@@ -176,9 +175,11 @@ function renderPersonaje(){
       if(view !== "personaje") return;
       charDoorOpen = true;
       var d = document.getElementById("saveDoor");
-      if(d){ d.src = "../../assets/imagen-13-9e259e2dc4.png"; d.classList.add("open"); }
+      if(d){ d.src = "assets/imagen-5066124c84.png"; d.classList.add("open"); }
       var b = document.getElementById("charDoor");
       if(b) b.classList.add("on");
     }, 700);
   }
 }
+
+

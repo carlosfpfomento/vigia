@@ -1,5 +1,4 @@
-/* js/secciones/teoria-contenido.js
-   ---- Teoría: un solo recorrido, temas dentro ---- */
+
 function teoriaChapters(){
   return [
     {title:"Señales", steps:[
@@ -86,3 +85,4 @@ function teoriaPracticeChapters(){
      nextLabel:"Terminar ✓"}
   ]}];
 }
+

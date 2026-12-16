@@ -1,5 +1,4 @@
-/* js/secciones/equipo.js
-   ---- Equipo: personal, información y código ---- */
+
 function copyText(text, btn){
   var done = function(){
     var old = btn.textContent;

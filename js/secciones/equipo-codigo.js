@@ -1,5 +1,4 @@
-/* js/secciones/equipo-codigo.js
-   ================= Código explicado (bloques reales de esta página) ================= */
+
 var CODE_BLOCKS = [
   { title:"1 · Estructura HTML de la página y el menú",
     explain:"La página es un solo archivo HTML. Arriba va la cabecera con el logo VIGÍA en SVG, en el centro la rejilla de paneles del menú (se rellena con JavaScript) y abajo la barra negra que describe la categoría seleccionada. Debajo hay una pantalla de categoría que se abre encima y una pancarta de confirmación. Todo lo demás (opciones, fichas, textos) lo genera el JavaScript dentro de estos huecos.",
@@ -119,3 +118,4 @@ function codeAllText(){
   });
   return out.join("\n");
 }
+

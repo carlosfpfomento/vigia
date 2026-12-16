@@ -1,5 +1,4 @@
-/* js/secciones/rcp-animaciones.js
-   ---- Animaciones RCP y DEA ---- */
+
 var animTimer = null, animTimeout = null, animPlaying = true, rhythmOn = true;
 function stopAnimTimers(){
   if(typeof furnRAF !== "undefined" && furnRAF){ cancelAnimationFrame(furnRAF); furnRAF = null; }
@@ -13,6 +12,7 @@ function stopAnimTimers(){
   if(typeof mundoRAF !== "undefined" && mundoRAF){ cancelAnimationFrame(mundoRAF); mundoRAF = null; }
   if(typeof mundoResize !== "undefined" && mundoResize){ window.removeEventListener("resize", mundoResize); mundoResize = null; }
   if(typeof MUNDO !== "undefined" && MUNDO){ MUNDO.keys = {}; }
+  if(typeof mundoStopMusic === "function" && view !== "mundo") mundoStopMusic();
 }
 var ANIM_CFG = {
   bebe:{bpm:120, depth:8,  torso:236, head:62, cloth:"#ff8fab", clothD:"#e56b8c", hair:"#3a2a4d", label:"2 dedos · unos 4 cm", technique:"2 dedos en el centro del pecho"},
