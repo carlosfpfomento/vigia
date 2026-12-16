@@ -1,7 +1,4 @@
-/* css/mundo/mundo.css
-     ============================================================
-     MUNDO VIGÍA: aventura 2D de explorar (Minijuegos)
-     ============================================================ */
+
   .screen[data-view="mundo"] .screenfoot{display:none}
   .screen[data-view="mundo"] .sub{display:none}
   .opts-mundo{height:100%}
@@ -72,3 +69,76 @@
   .mundo-card .keys-help{margin-top:16px;font-size:12.5px;color:#8a8aa0;font-weight:700}
   .mundo-card .keys-help kbd{font-family:inherit;background:#eef0f6;border:1px solid #c6c6d4;
     border-bottom-width:3px;border-radius:5px;padding:1px 7px;color:#14141f}
+
+
+  /* Mundo pixel art: marco cuadrado, sin difuminados */
+  .mundo{clip-path:none;border:4px solid #0b0d18;border-radius:0;background:#000}
+  .mundo canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+  .mundo-chip{clip-path:none;border:3px solid #0b0d18;box-shadow:4px 4px 0 rgba(0,0,0,.55);
+    font-family:"JetBrains Mono",monospace}
+  .mundo-btn{pointer-events:auto;cursor:pointer;font:inherit;min-width:42px;height:42px;
+    padding:0 10px;line-height:1;text-align:center}
+  .mundo-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+  .mundo-btn.off{opacity:.55}
+  .char-sprite{height:87%;bottom:12%}
+  .mundo-prompt,.mundo-toast{clip-path:none;border:3px solid #fff;border-radius:0;
+    font-family:"JetBrains Mono",monospace;box-shadow:5px 5px 0 rgba(0,0,0,.6)}
+  .mundo-toast{border-color:#0b0d18;transform:translateX(-50%)}
+  .mundo-dialog{border-radius:0;box-shadow:8px 8px 0 rgba(0,0,0,.65)}
+  .mundo-dialog .who{border-radius:0}
+  .mundo-choice{border-radius:0}
+  .mundo-dlg-flex{display:flex;gap:14px;align-items:flex-start}
+  .mundo-portrait{flex:0 0 auto;width:58px;height:96px;object-fit:contain;image-rendering:pixelated;
+    background:#10131f;border:3px solid rgba(255,255,255,.75);padding:3px}
+  .mundo-dlg-body{flex:1;min-width:0}
+  .mundo-overlay{background:rgba(0,0,0,.78);backdrop-filter:none}
+  .mundo-card{clip-path:none;background:#05060d;color:#fff;border:4px solid #fff;border-radius:0;
+    box-shadow:10px 10px 0 rgba(0,0,0,.7);font-family:"JetBrains Mono",monospace;text-align:left}
+  .mundo-card h2{color:#fff;text-align:center}
+  .mundo-card p{color:#d7dbe8;font-weight:400}
+  .mundo-card .star{text-align:center;text-shadow:4px 4px 0 rgba(0,0,0,.6)}
+  .mundo-card .stats span{clip-path:none;border:2px solid rgba(255,255,255,.5)}
+  .mundo-card .keys-help{color:#9aa3ba;text-align:center}
+  .mundo-card .keys-help kbd{background:#14141f;color:#fff;border-color:#4c4c62}
+  .mundo-sprites{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:8px 0 2px}
+  .mundo-sprites img{height:104px;width:auto;image-rendering:pixelated}
+  .mundo-sprites img.small{height:64px}
+  .mundo-menu{display:grid;gap:9px;margin-top:16px}
+  .mundo-menu button{text-align:left;background:#10131f;color:#fff;border:3px solid rgba(255,255,255,.55);
+    padding:12px 16px;font-family:inherit;font-weight:700;font-size:15px;min-height:3rem}
+  .mundo-menu button:hover,.mundo-menu button:focus-visible{background:#ffd54f;color:#14141f;border-color:#ffd54f}
+  .mundo-menu button b{color:#ffd54f;margin-right:10px}
+  .mundo-menu button:hover b,.mundo-menu button:focus-visible b{color:#b4002b}
+  .mundo-missions{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;max-height:46dvh;overflow-y:auto}
+  .mundo-missions li{display:flex;gap:10px;align-items:flex-start;background:#10131f;
+    border:2px solid rgba(255,255,255,.25);padding:9px 12px;font-size:13.5px;line-height:1.4;color:#c9cede}
+  .mundo-missions li .box{flex:0 0 auto;width:18px;height:18px;border:3px solid #fff;display:grid;
+    place-items:center;color:#7dffbe;font-size:13px;font-weight:900;margin-top:1px}
+  .mundo-missions li.done{color:#8f97ad}
+  .mundo-missions li.done .box{background:#0d7a55;border-color:#7dffbe;color:#fff}
+  .mundo-missions li.now{border-color:#ffd54f;color:#fff;background:#1c1a08}
+  .mundo-missions li.now .box{border-color:#ffd54f;color:#ffd54f}
+  .mundo-items{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .mundo-item{background:#10131f;border:3px solid rgba(255,255,255,.3);padding:10px 6px;text-align:center}
+  .mundo-item img{height:62px;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated}
+  .mundo-item b{display:block;margin-top:7px;font-size:11.5px;line-height:1.3;color:#fff}
+  .mundo-item.missing{opacity:.42}
+  .mundo-item.missing img{filter:grayscale(1) brightness(.55)}
+  .mundo-story{margin:14px 0 0;display:grid;gap:10px;max-height:48dvh;overflow-y:auto}
+  .mundo-story div{background:#10131f;border:2px solid rgba(255,255,255,.25);padding:11px 14px}
+  .mundo-story b{color:#ffd54f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .mundo-story p{margin:0;font-size:14px;line-height:1.55}
+  .mundo-story div.locked{opacity:.45}
+  @media (max-width:720px){
+    .mundo-btn{min-width:38px;padding:0 8px}
+    #mundoPoints{display:none}
+    .mundo-portrait{width:44px;height:72px}
+    .mundo-sprites img{height:76px}.mundo-sprites img.small{height:48px}
+    .mundo-items{grid-template-columns:repeat(3,1fr)}
+    .mundo-item img{height:48px}
+    .mundo-menu button{padding:11px 13px;font-size:14px}
+    .mundo-dpad button{border-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+    .mundo-abtn{border-radius:8px}
+  }
+
+  
