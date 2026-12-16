@@ -1,5 +1,4 @@
-/* js/core/datos-secciones.js
-   ================= Datos de las secciones ================= */
+
 var MODES = [
   { id:"teoria", cls:"t-teoria", tag:"Modo principal", title:"Teoría", anim:"anim-diag", sound:"hammer",
     desc:"Un recorrido guiado: señales, EPIs, riesgos y protocolos.",
@@ -144,3 +143,4 @@ var people = [
   {name:"Fernando", job:"Pruebas"}
 ];
 var settings = { sound:true, vibration:true, calm:false, volume:0.7, menuStyle:"clasico" };
+

@@ -1,5 +1,4 @@
-/* js/core/navegacion.js
-   ================= Pantalla de categoría ================= */
+
 function openScreen(m, startView){
   screenMode = m; view = startView || "options";
   if(m.id === "equipo" && !startView) equipoTab = "menu";

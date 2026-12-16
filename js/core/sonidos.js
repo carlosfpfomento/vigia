@@ -1,5 +1,4 @@
-/* js/core/sonidos.js
-   ================= Sonidos de obra (WebAudio, sin archivos) ================= */
+
 var audioCtx = null, noiseBuf = null, masterGain = null;
 function audioOut(ctx){
   if(!masterGain){
@@ -86,3 +85,4 @@ var SOUNDS = {
 function playSound(name){ if(settings.sound && SOUNDS[name]) SOUNDS[name](); }
 function buzz(ms){ if(settings.vibration && navigator.vibrate) navigator.vibrate(ms); }
 document.addEventListener("pointerdown", function(){ ensureAudio(); }, {passive:true});
+

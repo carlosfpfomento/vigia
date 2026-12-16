@@ -1,5 +1,4 @@
-/* js/core/menu.js
-   ================= Menú principal ================= */
+
 MODES.forEach(function(m){
   var b = document.createElement("button");
   b.type = "button";
@@ -26,3 +25,4 @@ function setCurrent(id){
   document.getElementById("descText").textContent = m.desc;
 }
 setCurrent("teoria");
+
