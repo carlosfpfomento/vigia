@@ -1,4 +1,4 @@
-
+/* js/minijuegos/jefe-final.js */
 /* ============================================================
    JEFE FINAL: combate por turnos contra EL JEFE que examina.
    Pregunta de prevención/RCP -> si aciertas, le bajas la vida;

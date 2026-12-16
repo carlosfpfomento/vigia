@@ -1,4 +1,5 @@
-
+/* js/minijuegos/rcp-osu.js
+   ---- Minijuego RCP: círculos de ritmo ---- */
 var gamePhase = "modes", gameTimer = null;
 var G = null;
 function gameReset(mode){
@@ -126,7 +127,7 @@ function renderRcpGame(){
       b.style.setProperty("--p2", screenMode.c2);
       b.innerHTML = '<span class="sp-inner">' +
         '<span class="sp-tag">' + cfg.bpm + '/min · ' + esc(cfg.label) + '</span>' +
-        '<span class="person-fig">' + personSVG(person.id) + '</span>' +
+        '<span class="person-fig">' + munecoImg(person.id, "person-photo") + '</span>' +
         '<span class="sp-text"><b>' + esc(person.t) + '</b><small>' + esc(person.s) + '</small></span></span>';
       b.addEventListener("click", function(){
         currentPerson = person; gamePhase = "modes";
@@ -143,8 +144,8 @@ function renderRcpGame(){
     optsEl.innerHTML = '<div class="game-modes" id="gameModes"></div>';
     var wrap = document.getElementById("gameModes");
     var modes = [
-      {t:"Ritmo RCP", s:"Normal · " + currentPerson.t + " a " + ANIM_CFG[currentPerson.id].bpm + "/min. Shift para agacharte, Espacio al cerrar el anillo.", icon:"heart", mode:"ritmo"},
-      {t:"Reflejos", s:"Difícil · Círculos numerados por toda la pantalla. Clica al cerrarse el anillo.", icon:"bolt", mode:"reflejos"}
+      {t:"Ritmo RCP", s:"Normal · " + currentPerson.t + " a " + ANIM_CFG[currentPerson.id].bpm + "/min. Shift para agacharte, Espacio al cerrar el anillo.", icon:"heart", mode:"ritmo", img:MUNECO_IMG[currentPerson.id]},
+      {t:"Reflejos", s:"Difícil · Círculos numerados por toda la pantalla. Clica al cerrarse el anillo.", icon:"bolt", mode:"reflejos", img:"assets/imagen-19b70e9f03.webp"}
     ];
     modes.forEach(function(m, i){
       wrap.appendChild(subPanel(m, i, i === 0 ? "Normal" : "Difícil", null, function(){ gameStart(m.mode); }, i === 0));
@@ -166,9 +167,7 @@ function gameStart(mode, keepPhase){
   optsEl.innerHTML = gameHUD() +
     '<div class="game-stage ' + mode + (mode === "ritmo" ? " standing" : "") + '" id="gameStage">' +
       (mode === "ritmo"
-        ? '<svg class="scene" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Torso con las manos listas para comprimir el pecho">' +
-          torsoScene(currentPerson.id, true) + '<g class="game-hands">' + handsScene(currentPerson.id) + '</g></svg>'
-        : '') +
+        ? munecoImg(currentPerson.id, "scene-photo")        : '') +
       (mode === "ritmo" ? '<div class="vital" id="vitalBox"></div>' : '') +
       '<div class="game-msg" id="gameMsg">' + (mode === "ritmo"
         ? "Primero agáchate: Shift o AGACHAR · " + ANIM_CFG[currentPerson.id].technique + " a " + ANIM_CFG[currentPerson.id].bpm + "/min"

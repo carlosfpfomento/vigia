@@ -1,4 +1,5 @@
-
+/* js/minijuegos/esquiva-cajas.js
+   ---- Esquiva las cajas: reflejos con tu personaje ---- */
 var dodgeTimer = null, dodge = null;
 function renderDodge(){
   stopAnimTimers();
@@ -131,177 +132,105 @@ function dodgeEnd(){
 
 
 /* ============================================================
-   VÍCTIMA QUE REACCIONA A TU RITMO
-   ECG, color de la cara y barra de vida en vivo según comprimes:
-   al ritmo correcto se salva; rápido, lento o parado, se muere.
-   Todo el texto va delante del juego (.vital, z-index alto).
+   MINIJUEGOS NUEVOS (mismo sistema Smash: HUD, nota y controles)
+   js/minijuegos/dea-contrarreloj.js
+   js/minijuegos/memoria-senales-epi.js
+   js/minijuegos/heimlich-ritmo.js
    ============================================================ */
-var VITAL = null, vitalTimer = null;
-function vitalHTML(){
-  return '<svg class="vital-face" viewBox="0 0 100 100" aria-hidden="true">' +
-    '<circle id="vitalFaceBg" cx="50" cy="50" r="46" fill="#c9d6de"/>' +
-    '<path d="M22 34a34 34 0 0 1 56 0l-6-16H28z" fill="#3a2a4d"/>' +
-    '<path d="M28 52q7 6 14 0M58 52q7 6 14 0" stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-    '<circle id="vitalCheekL" cx="28" cy="66" r="8" fill="#ff9d8a" opacity="0"/>' +
-    '<circle id="vitalCheekR" cx="72" cy="66" r="8" fill="#ff9d8a" opacity="0"/>' +
-    '<path id="vitalMouth" d="M38 78h24" stroke="#a34a3e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-    '</svg>' +
-    '<div class="vital-main">' +
-      '<div class="vital-state warn" id="vitalState">Prepárate…</div>' +
-      '<svg class="vital-ecg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">' +
-        '<polyline id="vitalEcg" points="" fill="none" stroke="#7dffbe" stroke-width="3.5" stroke-linejoin="round"/></svg>' +
-      '<div class="vital-life" id="vitalLifeBar"><i id="vitalLife"></i></div>' +
-    '</div>';
+var miniKind = null, MINI = null, miniTimer = null;
+function miniStop(){
+  if(miniTimer){ clearInterval(miniTimer); miniTimer = null; }
 }
-function vitalMount(el, bpm, started){
-  if(!el) return;
-  el.innerHTML = vitalHTML();
-  VITAL = {bpm:bpm, beat:60000 / bpm, health:55, started:!!started,
-    last:performance.now(), lastPress:0, msg:"", msgClass:"warn", msgAt:0,
-    data:[], phase:0, alarmAt:0, presses:0};
-  if(vitalTimer) clearInterval(vitalTimer);
-  vitalTimer = setInterval(vitalTick, 50);
-  vitalPaint();
+function miniGrade(pct){
+  if(pct >= 92) return "S";
+  if(pct >= 80) return "A";
+  if(pct >= 65) return "B";
+  if(pct >= 45) return "C";
+  return "D";
 }
-function vitalStartGame(bpm){
-  var el = document.getElementById("vitalBox");
-  vitalMount(el, bpm, false);
-  if(VITAL){ VITAL.msg = "Agáchate para empezar"; VITAL.msgClass = "warn"; vitalPaint(); }
+function miniJudge(text, cls){
+  var stage = document.getElementById("miniStage");
+  if(!stage) return;
+  var j = document.createElement("div");
+  j.className = "mini-judge show " + (cls || "");
+  j.textContent = text;
+  stage.appendChild(j);
+  setTimeout(function(){ if(j.parentNode) j.parentNode.removeChild(j); }, 580);
 }
-function vitalBegin(){
-  if(!VITAL) return;
-  VITAL.started = true;
-  VITAL.lastPress = performance.now();
-  VITAL.msg = "¡Comprime al ritmo! " + VITAL.bpm + "/min";
-  VITAL.msgClass = "warn";
-  VITAL.msgAt = performance.now();
-  vitalPaint();
+function miniResult(title, grade, text, retryFn){
+  miniStop();
+  var stage = document.getElementById("miniStage");
+  if(!stage) return;
+  var old = stage.querySelector(".game-result,.mini-start");
+  if(old) old.parentNode.removeChild(old);
+  var res = document.createElement("div");
+  res.className = "game-result";
+  res.innerHTML = '<div class="card"><div class="grade">' + esc(grade) + '</div>' +
+    '<h2>' + esc(title) + '</h2><p>' + text + '</p>' +
+    '<div class="row"><button type="button" class="game-btn big" id="miniRetry">↻ Otra vez</button>' +
+    '<button type="button" class="game-btn" id="miniExit">Volver</button></div></div>';
+  stage.appendChild(res);
+  var retry = document.getElementById("miniRetry"), exit = document.getElementById("miniExit");
+  retry.dataset.title = "Otra vez"; retry.dataset.desc = "Repite el minijuego.";
+  exit.dataset.title = "Volver"; exit.dataset.desc = "Vuelve a la lista de minijuegos.";
+  retry.addEventListener("click", retryFn);
+  exit.addEventListener("click", goBack);
+  optEls = []; registerOpt(retry); registerOpt(exit);
+  setOpt(0, false);
+  retry.focus({preventScroll:true});
 }
-function vitalPress(){
-  if(!VITAL || !VITAL.started) return;
-  var now = performance.now();
-  if(VITAL.lastPress){
-    var interval = now - VITAL.lastPress;
-    var ratio = interval / VITAL.beat;
-    if(ratio < 0.72){
-      VITAL.health -= 5;
-      VITAL.msg = "¡Demasiado rápido! Baja a " + VITAL.bpm + "/min";
-      VITAL.msgClass = "bad";
-    } else if(ratio > 1.45){
-      VITAL.health -= 5;
-      VITAL.msg = "¡Demasiado lento! Sube a " + VITAL.bpm + "/min";
-      VITAL.msgClass = "bad";
-    } else if(ratio >= 0.88 && ratio <= 1.14){
-      VITAL.health += 7;
-      VITAL.msg = "¡Lo estás salvando!";
-      VITAL.msgClass = "good";
-    } else {
-      VITAL.health += 3;
-      VITAL.msg = "Casi… sigue el ritmo " + VITAL.bpm + "/min";
-      VITAL.msgClass = "warn";
-    }
-    VITAL.msgAt = now;
-  }
-  VITAL.lastPress = now;
-  VITAL.presses++;
-  VITAL.health = Math.max(0, Math.min(100, VITAL.health));
-  vitalPaint();
-}
-function vitalMiss(){
-  if(!VITAL || !VITAL.started) return;
-  VITAL.health = Math.max(0, VITAL.health - 6);
-  VITAL.msg = "¡Se está muriendo: sigue el ritmo!";
-  VITAL.msgClass = "bad";
-  VITAL.msgAt = performance.now();
-  vitalPaint();
-}
-function vitalWave(p){
-  if(p < 0.08) return p / 0.08 * 0.18;
-  if(p < 0.14) return 0.18 - (p - 0.08) / 0.06 * 0.38;
-  if(p < 0.2) return -0.2 + (p - 0.14) / 0.06 * 1.2;
-  if(p < 0.27) return 1 - (p - 0.2) / 0.07 * 1.35;
-  if(p < 0.34) return -0.35 + (p - 0.27) / 0.07 * 0.35;
-  if(p < 0.55) return Math.sin((p - 0.34) / 0.21 * Math.PI) * 0.22;
-  return 0;
-}
-function vitalTick(){
-  if(!VITAL) return;
-  var now = performance.now();
-  var dt = Math.min(120, now - VITAL.last);
-  VITAL.last = now;
-  if(VITAL.started && VITAL.lastPress && now - VITAL.lastPress > VITAL.beat * 1.6){
-    VITAL.health = Math.max(0, VITAL.health - dt * 0.0075);
-    if(now - VITAL.msgAt > 900){
-      VITAL.msg = "¡Se está muriendo: sigue el ritmo!";
-      VITAL.msgClass = "bad";
-    }
-    if(VITAL.health < 36 && now - VITAL.alarmAt > 2800){
-      VITAL.alarmAt = now;
-      playSound("alarm");
-    }
-  }
-  /* ECG: fuerte y regular si va bien; débil e irregular si va mal */
-  var strength = 0.12 + (VITAL.health / 100) * 0.88;
-  var rate = VITAL.started ? (0.55 + (VITAL.health / 100) * 0.55) : 0.35;
-  var jitter = VITAL.health < 40 ? (Math.random() - 0.5) * 0.35 : 0;
-  VITAL.phase += (dt / VITAL.beat) * rate * (1 + jitter);
-  if(VITAL.phase >= 1) VITAL.phase -= 1;
-  var v = VITAL.health <= 2 ? (Math.random() - 0.5) * 0.03
-    : vitalWave(VITAL.phase) * strength;
-  VITAL.data.push(v);
-  if(VITAL.data.length > 90) VITAL.data.shift();
-  vitalPaint();
-  /* sincroniza con el minijuego */
-  if(view === "rcpgame" && G && G.mode === "ritmo" && G.playing){
-    G.health = VITAL.health;
-    gamePaintHUD();
-    if(VITAL.health <= 0) gameFinish();
-  }
-}
-function lerpColor(a, b, t){
-  return "rgb(" + a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(",") + ")";
-}
-function vitalPaint(){
-  if(!VITAL) return;
-  var state = document.getElementById("vitalState");
-  if(!state) return;
-  var h = VITAL.health;
-  var msg = VITAL.msg, cls = VITAL.msgClass;
-  if(VITAL.started && performance.now() - VITAL.msgAt > 1600){
-    if(h >= 68){ msg = "¡Lo estás salvando!"; cls = "good"; }
-    else if(h >= 40){ msg = "Sigue el ritmo: " + VITAL.bpm + "/min"; cls = "warn"; }
-    else { msg = "¡Se está muriendo: sigue el ritmo!"; cls = "bad"; }
-  }
-  state.textContent = msg || "Prepárate…";
-  state.className = "vital-state " + cls;
-  var ecg = document.getElementById("vitalEcg");
-  if(ecg){
-    var pts = VITAL.data.map(function(v, i){
-      return (i / 89 * 300).toFixed(1) + "," + (22 - v * 17).toFixed(1);
-    }).join(" ");
-    ecg.setAttribute("points", pts);
-    ecg.setAttribute("stroke", h >= 55 ? "#7dffbe" : h >= 32 ? "#ffd54f" : "#ff8a7a");
-  }
-  var life = document.getElementById("vitalLife");
-  if(life) life.style.width = h + "%";
-  var bar = document.getElementById("vitalLifeBar");
-  if(bar) bar.classList.toggle("low", h < 36);
-  var face = document.getElementById("vitalFaceBg");
-  if(face) face.setAttribute("fill", lerpColor([158,182,201], [246,199,155], h / 100));
-  var cheek = Math.max(0, (h - 35) / 65) * 0.85;
-  ["vitalCheekL","vitalCheekR"].forEach(function(id){
-    var c = document.getElementById(id);
-    if(c) c.setAttribute("opacity", cheek.toFixed(2));
+function miniStartCard(title, text, btnLabel, onStart){
+  var stage = document.getElementById("miniStage");
+  if(!stage) return;
+  var card = document.createElement("div");
+  card.className = "mini-start";
+  card.innerHTML = '<div class="card"><h2>' + esc(title) + '</h2><p>' + text + '</p>' +
+    '<button type="button" class="game-btn big" id="miniStartBtn">' + esc(btnLabel) + '</button></div>';
+  stage.appendChild(card);
+  var b = document.getElementById("miniStartBtn");
+  b.dataset.title = btnLabel; b.dataset.desc = text.replace(/<[^>]+>/g, "");
+  b.addEventListener("click", function(){
+    if(card.parentNode) card.parentNode.removeChild(card);
+    onStart();
   });
-  var mouth = document.getElementById("vitalMouth");
-  if(mouth){
-    mouth.setAttribute("d", h >= 62 ? "M36 74q14 12 28 0" : h >= 36 ? "M38 79h24" : "M38 84q12-9 24 0");
+  optEls = []; registerOpt(b); setOpt(0, false);
+  b.focus({preventScroll:true});
+}
+function renderMini(){
+  miniStop();
+  if(miniKind === "dea") renderDeaGame();
+  else if(miniKind === "memoria") renderMemoriaGame();
+  else if(miniKind === "heimlich") renderHeimlichGame();
+}
+function miniKey(k, e){
+  if(!MINI) return;
+  if(k === " " || k === "Enter"){
+    var start = document.getElementById("miniStartBtn") || document.getElementById("miniRetry");
+    if(start){ e.preventDefault(); if(!e.repeat) start.click(); return; }
   }
-  var stage = document.getElementById("gameStage") || document.querySelector(".tut");
-  if(stage && VITAL.started){
-    stage.classList.toggle("danger", h < 36);
-    stage.classList.toggle("saved", h >= 72);
+  if(miniKind === "dea"){
+    if(k >= "1" && k <= "4"){ e.preventDefault(); deaZonePick(Number(k) - 1); }
+    else if(k === " "){ e.preventDefault(); if(!e.repeat) deaMainAction(); }
+  } else if(miniKind === "heimlich"){
+    if(k === " "){ e.preventDefault(); if(!e.repeat) heimPress(); }
+  } else if(miniKind === "memoria"){
+    var cols = 4, n = optEls.length;
+    if(!n) return;
+    var next = null;
+    if(k === "ArrowRight" || k === "d" || k === "D") next = Math.min(n - 1, optIndex + 1);
+    else if(k === "ArrowLeft" || k === "a" || k === "A") next = Math.max(0, optIndex - 1);
+    else if(k === "ArrowDown" || k === "s" || k === "S") next = Math.min(n - 1, optIndex + cols);
+    else if(k === "ArrowUp" || k === "w" || k === "W") next = Math.max(0, optIndex - cols);
+    else if(k === " " || k === "Enter"){
+      e.preventDefault();
+      if(!e.repeat && optEls[optIndex]) optEls[optIndex].click();
+      return;
+    }
+    if(next !== null){
+      e.preventDefault();
+      setOpt(next, true);
+      if(optEls[optIndex]) optEls[optIndex].focus({preventScroll:true});
+    }
   }
 }
-
 

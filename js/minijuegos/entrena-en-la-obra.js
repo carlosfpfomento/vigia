@@ -1,4 +1,5 @@
-
+/* js/minijuegos/entrena-en-la-obra.js
+   ---- Minijuegos: entrena en la obra (detectar + evacuar) ---- */
 var HAZARDS = [
   {x:18, y:34, icon:"box", label:"Cajas inestables"},
   {x:42, y:26, icon:"bolt", label:"Cable pelado"},
