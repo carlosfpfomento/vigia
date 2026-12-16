@@ -1,17 +1,15 @@
 # VIGÍA — prevención y primeros auxilios
 
-Página de prevención de riesgos laborales y primeros auxilios, con menú tipo Smash Bros y Mundo VIGÍA pixel art estilo Undertale.
-
-Publicada en https://carlosfpfomento.github.io/vigia/
+Página de riesgos laborales y primeros auxilios con menú tipo Smash Bros, RCP con muñecos de entrenamiento, minijuegos y Mundo VIGÍA pixel art estilo Undertale.
 
 ## Estructura
 
 - `index.html` — solo la estructura de la página.
-- `css/` — estilos por tema (base, submenús, móvil, mundo, rendimiento).
-- `js/core/` — navegación, estado, sonidos, teclado, iconos.
-- `js/secciones/` — teoría, RCP, tipo test, equipo y ajustes, cada uno en su archivo.
-- `js/minijuegos/` — cada minijuego en su archivo.
-- `js/mundo/` — el mundo pixel art: zonas, NPC, tareas, sprites, menú, música y motor.
-- `assets/` — imágenes y sprites pixel art.
+- `css/` — estilos por temas (base, submenús, pixel art, minijuegos, mundo, móvil).
+- `js/core/` — iconos, datos, sonidos, estado, menú, navegación, teclado.
+- `js/secciones/` — teoría, RCP, equipo, ajustes y tutoriales.
+- `js/minijuegos/` — cada minijuego en su archivo (DEA contrarreloj, memoria de señales, Heimlich, jefe final…).
+- `js/mundo/` — Mundo VIGÍA: zonas, NPC, tareas, sprites, menú y música.
+- `assets/` — imágenes (fotos reales de muñecos y paneles, pixel art del personaje y del mundo).
 
-Para cambiar una cosa concreta, toca solo su archivo.
+Publicado con GitHub Pages desde la rama `main`.
