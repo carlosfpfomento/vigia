@@ -1,4 +1,7 @@
-
+/* css/mundo/mundo.css
+     ============================================================
+     MUNDO VIGÍA: aventura 2D de explorar (Minijuegos)
+     ============================================================ */
   .screen[data-view="mundo"] .screenfoot{display:none}
   .screen[data-view="mundo"] .sub{display:none}
   .opts-mundo{height:100%}
