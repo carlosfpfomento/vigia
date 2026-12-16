@@ -1,4 +1,4 @@
-
+/* js/secciones/rcp.js */
 function renderRcp(){
   setHead("RCP", screenMode.desc);
   renderGeneric(["Tutorial", "DEA + Heimlich", "A jugar"], function(o){
@@ -25,7 +25,7 @@ function renderPerson(){
     b.style.setProperty("--p2", screenMode.c2);
     b.innerHTML = '<span class="sp-inner">' +
       '<span class="sp-tag">' + esc(ANIM_CFG[p.id].label) + '</span>' +
-      '<span class="person-fig">' + personSVG(p.id) + '</span>' +
+      '<span class="person-fig">' + munecoImg(p.id, "person-photo") + '</span>' +
       '<span class="sp-text"><b>' + esc(p.t) + '</b><small>' + esc(p.s) + '</small></span>' +
       '</span>';
     b.addEventListener("click", function(){

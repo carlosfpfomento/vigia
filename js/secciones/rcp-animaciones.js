@@ -1,4 +1,5 @@
-
+/* js/secciones/rcp-animaciones.js
+   ---- Animaciones RCP y DEA ---- */
 var animTimer = null, animTimeout = null, animPlaying = true, rhythmOn = true;
 function stopAnimTimers(){
   if(typeof furnRAF !== "undefined" && furnRAF){ cancelAnimationFrame(furnRAF); furnRAF = null; }
@@ -9,6 +10,7 @@ function stopAnimTimers(){
   if(typeof dodgeTimer !== "undefined" && dodgeTimer){ clearInterval(dodgeTimer); dodgeTimer = null; }
   if(typeof testTimer !== "undefined" && testTimer){ clearInterval(testTimer); testTimer = null; }
   if(typeof bossTimer !== "undefined" && bossTimer){ clearInterval(bossTimer); bossTimer = null; }
+  if(typeof miniTimer !== "undefined" && miniTimer){ clearInterval(miniTimer); miniTimer = null; }
   if(typeof mundoRAF !== "undefined" && mundoRAF){ cancelAnimationFrame(mundoRAF); mundoRAF = null; }
   if(typeof mundoResize !== "undefined" && mundoResize){ window.removeEventListener("resize", mundoResize); mundoResize = null; }
   if(typeof MUNDO !== "undefined" && MUNDO){ MUNDO.keys = {}; }
@@ -27,10 +29,20 @@ function sceneDefs(){
       '<stop offset="0" stop-color="#f8cb9e"/><stop offset=".55" stop-color="#f0ae76"/><stop offset="1" stop-color="#dd8f57"/></linearGradient>' +
     '<linearGradient id="skinG2" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="#eeb384"/><stop offset=".55" stop-color="#e29a61"/><stop offset="1" stop-color="#c97c46"/></linearGradient>' +
+    /* plástico del maniquí: beige con brillo especular */
+    '<radialGradient id="plasticG" cx=".36" cy=".3" r=".95">' +
+      '<stop offset="0" stop-color="#f7d7ae"/><stop offset=".45" stop-color="#eebd93"/>' +
+      '<stop offset=".8" stop-color="#dda26c"/><stop offset="1" stop-color="#c98a52"/></radialGradient>' +
+    '<radialGradient id="plasticFace" cx=".38" cy=".3" r=".9">' +
+      '<stop offset="0" stop-color="#f9dcba"/><stop offset=".55" stop-color="#f0c296"/><stop offset="1" stop-color="#d69a63"/></radialGradient>' +
+    '<linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#5a466e"/><stop offset=".55" stop-color="#3a2a4d"/><stop offset="1" stop-color="#241735"/></linearGradient>' +
     '<linearGradient id="matG" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#2e7f8f"/><stop offset="1" stop-color="#175263"/></linearGradient>' +
     '<radialGradient id="floorG" cx=".5" cy=".32" r=".95">' +
       '<stop offset="0" stop-color="#4a368c"/><stop offset="1" stop-color="#1d1145"/></radialGradient>' +
+    '<filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feGaussianBlur stdDeviation="7"/></filter>' +
     '</defs>';
 }
 function fingerSVG(x, y, len, w, ang, grad){
@@ -71,48 +83,96 @@ function forearmSVG(x1, y1, x2, y2, w, sleeve){
       'L'+(x2-nx*w*0.05).toFixed(1)+' '+(y2-ny*w*0.05).toFixed(1)+
       '" stroke="rgba(255,255,255,.35)" stroke-width="' + (w*0.2) + '" stroke-linecap="round"/>';
 }
+/* Muñeco de prácticas: torso de plástico brillante con costuras,
+   articulaciones con tornillo, cara moldeada y placa de pecho que
+   se hunde. Se nota que es un maniquí, no una persona. */
 function torsoScene(kind, showTarget){
   var cfg = ANIM_CFG[kind], cx = 320, tw = cfg.torso, x = cx - tw/2;
   var headY = kind === "bebe" ? 96 : 88, r = cfg.head;
   var shY = headY + r + 26;
   var grey = kind === "mayor";
+  var hairFill = grey ? "#cfd8dc" : "url(#hairG)";
+  function screw(sx, sy, sr){
+    return '<circle cx="' + sx + '" cy="' + sy + '" r="' + sr + '" fill="#90a4ae" stroke="#546e7a" stroke-width="2"/>' +
+      '<path d="M' + (sx - sr * 0.62) + ' ' + sy + 'h' + (sr * 1.24) + 'M' + sx + ' ' + (sy - sr * 0.62) +
+      'v' + (sr * 1.24) + '" stroke="#455a64" stroke-width="2.4" stroke-linecap="round"/>';
+  }
   return sceneDefs() +
     '<rect width="640" height="440" fill="url(#floorG)"/>' +
-    '<path d="M40 440L150 150h340l110 290z" fill="url(#matG)" opacity=".92"/>' +
-    '<path d="M40 440L150 150h340l110 290" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4"/>' +
-    '<ellipse cx="320" cy="420" rx="250" ry="26" fill="rgba(0,0,0,.38)"/>' +
-    /* brazos de la persona a los lados */
-    '<path d="M'+(x+16)+' '+(shY+18)+'c-34 60-40 140-30 220l52 6c-4-78 2-150 16-206z" fill="'+cfg.clothD+'"/>' +
-    '<path d="M'+(x+tw-16)+' '+(shY+18)+'c34 60 40 140 30 220l-52 6c4-78-2-150-16-206z" fill="'+cfg.clothD+'"/>' +
-    '<ellipse cx="'+(x-8)+'" cy="414" rx="27" ry="20" fill="url(#skinG2)"/>' +
-    '<ellipse cx="'+(x+tw+8)+'" cy="414" rx="27" ry="20" fill="url(#skinG2)"/>' +
-    /* torso con camiseta y sombreado */
-    '<path d="M'+x+' 440c0-120 6-'+(440-shY-70)+' 34-'+(440-shY-6)+' 22-26 58-38 '+(tw/2-34)+'-38s'+(tw/2-56)+' 12 '+(tw/2-34)+' 38c28 58 34 158 34 244z" fill="'+cfg.cloth+'"/>' +
-    '<path d="M'+x+' 440c0-120 6-'+(440-shY-70)+' 34-'+(440-shY-6)+' 12-14 28-24 48-30-16 96-18 190-12 276z" fill="rgba(255,255,255,.20)"/>' +
-    '<path d="M'+(x+tw)+' 440c0-120-6-'+(440-shY-70)+'-34-'+(440-shY-6)+'-12-14-28-24-48-30 16 96 18 190 12 276z" fill="rgba(0,0,0,.20)"/>' +
-    '<path d="M'+(cx-52)+' '+(shY+2)+'q52 44 104 0l-14 30q-38 26-76 0z" fill="'+cfg.clothD+'"/>' +
-    '<path d="M'+(cx-58)+' '+(shY+66)+'q58 26 116 0M'+(cx-88)+' 356q88 30 176 0M'+(cx-70)+' 402q70 24 140 0" ' +
-      'stroke="rgba(0,0,0,.16)" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-    /* cuello y cabeza */
-    '<rect x="'+(cx-24)+'" y="'+(headY+r-26)+'" width="48" height="52" rx="18" fill="url(#skinG2)"/>' +
-    '<ellipse cx="'+(cx-r+2)+'" cy="'+headY+'" rx="13" ry="19" fill="url(#skinG)"/>' +
-    '<ellipse cx="'+(cx+r-2)+'" cy="'+headY+'" rx="13" ry="19" fill="url(#skinG)"/>' +
-    '<circle cx="'+cx+'" cy="'+headY+'" r="'+r+'" fill="url(#skinG)"/>' +
-    '<path d="M'+(cx-r)+' '+(headY-2)+'a'+r+' '+(r*1.02)+' 0 0 1 '+(r*2)+' 0l-4-'+(r*0.34)+'q-'+(r*0.5)+' -'+(r*0.3)+' -'+r+' -'+(r*0.3)+'q-'+(r*0.5)+' 0 -'+(r*0.96)+' '+(r*0.3)+'z" fill="'+cfg.hair+'"/>' +
-    (kind==="bebe" ? '<path d="M'+cx+' '+(headY-r+4)+'c2-16 22-18 26-4" fill="none" stroke="'+cfg.hair+'" stroke-width="7" stroke-linecap="round"/>' : '') +
-    (grey ? '<circle cx="'+(cx+r*0.72)+'" cy="'+(headY-r*0.72)+'" r="17" fill="#cfd8dc"/>' : '') +
-    '<path d="M'+(cx-r*0.52)+' '+(headY+2)+'q'+(r*0.2)+' '+(r*0.16)+' '+(r*0.4)+' 0M'+(cx+r*0.12)+' '+(headY+2)+'q'+(r*0.2)+' '+(r*0.16)+' '+(r*0.4)+' 0" ' +
-      'stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-    '<path d="M'+cx+' '+(headY+8)+'q7 14-2 22" stroke="rgba(146,82,44,.7)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="'+cx+'" cy="'+(headY+r*0.62)+'" rx="'+(r*0.17)+'" ry="'+(r*0.12)+'" fill="#a34a3e"/>' +
-    '<circle cx="'+(cx-r*0.62)+'" cy="'+(headY+r*0.36)+'" r="'+(r*0.18)+'" fill="#ff9d8a" opacity=".55"/>' +
-    '<circle cx="'+(cx+r*0.62)+'" cy="'+(headY+r*0.36)+'" r="'+(r*0.18)+'" fill="#ff9d8a" opacity=".55"/>' +
-    (grey ? '<path d="M'+(cx-r*0.55)+' '+(headY-r*0.3)+'h'+(r*0.42)+'M'+(cx+r*0.13)+' '+(headY-r*0.3)+'h'+(r*0.42)+'" stroke="#eceff1" stroke-width="6" stroke-linecap="round"/>' : '') +
+    /* esterilla de entrenamiento con costura */
+    '<path d="M40 440L150 150h340l110 290z" fill="url(#matG)" opacity=".95"/>' +
+    '<path d="M62 428L162 168h316l100 260" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-dasharray="12 9"/>' +
+    '<ellipse cx="320" cy="424" rx="252" ry="24" fill="rgba(0,0,0,.42)"/>' +
+    /* brazos de plástico a los lados, con articulación de bola y dedos moldeados */
+    '<path d="M'+(x+18)+' '+(shY+16)+'c-36 62-42 142-32 222l54 6c-5-80 1-152 16-208z" fill="url(#plasticG)"/>' +
+    '<path d="M'+(x+tw-18)+' '+(shY+16)+'c36 62 42 142 32 222l-54 6c5-80-1-152-16-208z" fill="url(#plasticG)"/>' +
+    '<path d="M'+(x-2)+' '+(shY+90)+'q-8 70-4 140" stroke="rgba(255,255,255,.30)" stroke-width="9" fill="none" stroke-linecap="round" filter="url(#softBlur)"/>' +
+    '<path d="M'+(x+tw+2)+' '+(shY+90)+'q8 70 4 140" stroke="rgba(255,255,255,.26)" stroke-width="9" fill="none" stroke-linecap="round" filter="url(#softBlur)"/>' +
+    '<ellipse cx="'+(x-8)+'" cy="414" rx="28" ry="20" fill="url(#plasticFace)"/>' +
+    '<ellipse cx="'+(x+tw+8)+'" cy="414" rx="28" ry="20" fill="url(#plasticFace)"/>' +
+    '<path d="M'+(x-26)+' 406q18 10 36 2M'+(x-24)+' 418q16 8 32 1M'+(x+tw-10)+' 406q18 8 36-2M'+(x+tw-8)+' 418q16 7 32-1" ' +
+      'stroke="rgba(140,84,40,.55)" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="'+(x+16)+'" cy="'+(shY+26)+'" r="21" fill="#d69a63" stroke="rgba(120,64,28,.5)" stroke-width="2.5"/>' +
+    '<circle cx="'+(x+tw-16)+'" cy="'+(shY+26)+'" r="21" fill="#d69a63" stroke="rgba(120,64,28,.5)" stroke-width="2.5"/>' +
+    screw(x + 16, shY + 26, 8) + screw(x + tw - 16, shY + 26, 8) +
+    /* torso desnudo de plástico con anatomía moldeada */
+    '<path d="M'+x+' 440c0-120 6-'+(440-shY-70)+' 34-'+(440-shY-6)+' 22-26 58-38 '+(tw/2-34)+'-38s'+(tw/2-56)+' 12 '+(tw/2-34)+' 38c28 58 34 158 34 244z" fill="url(#plasticG)"/>' +
+    '<path d="M'+x+' 440c0-120 6-'+(440-shY-70)+' 34-'+(440-shY-6)+' 12-14 28-24 48-30-16 96-18 190-12 276z" fill="rgba(255,255,255,.30)"/>' +
+    '<path d="M'+(x+tw)+' 440c0-120-6-'+(440-shY-70)+'-34-'+(440-shY-6)+'-12-14-28-24-48-30 16 96 18 190 12 276z" fill="rgba(120,64,28,.24)"/>' +
+    /* brillo especular del plástico */
+    '<path d="M'+(cx-tw*0.3)+' '+(shY+26)+'q-16 110-8 220" stroke="rgba(255,255,255,.42)" stroke-width="13" fill="none" stroke-linecap="round" filter="url(#softBlur)"/>' +
+    '<ellipse cx="'+(cx+tw*0.27)+'" cy="'+(shY+58)+'" rx="34" ry="16" fill="rgba(255,255,255,.5)" filter="url(#softBlur)" transform="rotate(-18 '+(cx+tw*0.27)+' '+(shY+58)+')"/>' +
+    /* pectorales, esternón y costillas moldeados */
+    '<path d="M'+(cx-104)+' '+(shY+52)+'q52 34 104 6 52 28 104-6" fill="none" stroke="rgba(140,84,40,.42)" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M'+cx+' '+(shY+18)+'v150" stroke="rgba(140,84,40,.38)" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M'+(cx-92)+' 344q92 34 184 0M'+(cx-78)+' 382q78 28 156 0M'+(cx-60)+' 414q60 20 120 0" ' +
+      'stroke="rgba(140,84,40,.30)" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="'+(cx-72)+'" cy="'+(shY+74)+'" r="7" fill="#c98a52" opacity=".75"/>' +
+    '<circle cx="'+(cx+72)+'" cy="'+(shY+74)+'" r="7" fill="#c98a52" opacity=".75"/>' +
+    '<ellipse cx="'+cx+'" cy="398" rx="9" ry="13" fill="rgba(140,84,40,.45)"/>' +
+    /* costura perimetral del torso y placa inferior con etiqueta */
+    '<path d="M'+(x+14)+' 436c2-104 10-196 34-252" fill="none" stroke="rgba(120,64,28,.5)" stroke-width="3" stroke-dasharray="8 7"/>' +
+    '<path d="M'+(x+tw-14)+' 436c-2-104-10-196-34-252" fill="none" stroke="rgba(120,64,28,.5)" stroke-width="3" stroke-dasharray="8 7"/>' +
+    '<g><rect x="'+(cx-92)+'" y="404" width="184" height="30" rx="9" fill="#263238"/>' +
+    '<rect x="'+(cx-92)+'" y="404" width="184" height="10" rx="5" fill="'+cfg.cloth+'"/>' +
+    '<text x="'+cx+'" y="427" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" ' +
+      'font-size="14.5" letter-spacing="2.5" fill="#fff">MANIQUÍ DE PRÁCTICAS</text></g>' +
+    screw(cx - 112, 419, 7) + screw(cx + 112, 419, 7) +
+    /* cuello con anillo y cabeza moldeada inclinada atrás */
+    '<rect x="'+(cx-25)+'" y="'+(headY+r-28)+'" width="50" height="54" rx="18" fill="#dda26c"/>' +
+    '<path d="M'+(cx-27)+' '+(headY+r+8)+'h54" stroke="rgba(120,64,28,.55)" stroke-width="4"/>' +
+    '<ellipse cx="'+(cx-r+2)+'" cy="'+headY+'" rx="13" ry="19" fill="url(#plasticFace)"/>' +
+    '<ellipse cx="'+(cx+r-2)+'" cy="'+headY+'" rx="13" ry="19" fill="url(#plasticFace)"/>' +
+    '<path d="M'+(cx-r+1)+' '+(headY-8)+'q7 8 1 17M'+(cx+r-1)+' '+(headY-8)+'q-7 8-1 17" stroke="rgba(140,84,40,.55)" stroke-width="3" fill="none"/>' +
+    '<circle cx="'+cx+'" cy="'+headY+'" r="'+r+'" fill="url(#plasticFace)"/>' +
+    '<ellipse cx="'+(cx-r*0.4)+'" cy="'+(headY-r*0.44)+'" rx="'+(r*0.36)+'" ry="'+(r*0.2)+'" fill="rgba(255,255,255,.75)" filter="url(#softBlur)" transform="rotate(-24 '+(cx-r*0.4)+' '+(headY-r*0.44)+')"/>' +
+    /* pelo moldeado con estrías y costura de la tapa craneal */
+    '<path d="M'+(cx-r)+' '+(headY-2)+'a'+r+' '+(r*1.02)+' 0 0 1 '+(r*2)+' 0l-4-'+(r*0.34)+'q-'+(r*0.5)+' -'+(r*0.3)+' -'+r+' -'+(r*0.3)+'q-'+(r*0.5)+' 0 -'+(r*0.96)+' '+(r*0.3)+'z" fill="'+hairFill+'"/>' +
+    '<path d="M'+(cx-r*0.66)+' '+(headY-r*0.5)+'q'+(r*0.66)+' -'+(r*0.36)+' '+(r*1.32)+' 0M'+(cx-r*0.44)+' '+(headY-r*0.78)+'q'+(r*0.44)+' -'+(r*0.24)+' '+(r*0.88)+' 0" ' +
+      'stroke="rgba(255,255,255,.4)" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M'+(cx-r*0.94)+' '+(headY-r*0.18)+'q'+(r*0.94)+' -'+(r*0.3)+' '+(r*1.88)+' 0" fill="none" stroke="rgba(20,10,30,.45)" stroke-width="2.6" stroke-dasharray="6 5"/>' +
+    (kind==="bebe" ? '<path d="M'+cx+' '+(headY-r+4)+'c2-16 22-18 26-4" fill="none" stroke="#4a3226" stroke-width="7" stroke-linecap="round"/>' : '') +
+    (grey ? '<circle cx="'+(cx+r*0.74)+'" cy="'+(headY-r*0.74)+'" r="17" fill="#cfd8dc"/><path d="M'+(cx+r*0.6)+' '+(headY-r*0.86)+'q14-8 26 2" stroke="rgba(120,140,150,.7)" stroke-width="3" fill="none"/>' : '') +
+    /* cara moldeada: cejas, párpados cerrados, nariz con fosas, boca de vía aérea */
+    '<path d="M'+(cx-r*0.56)+' '+(headY-r*0.24)+'q'+(r*0.22)+' -'+(r*0.1)+' '+(r*0.44)+' 0M'+(cx+r*0.12)+' '+(headY-r*0.24)+'q'+(r*0.22)+' -'+(r*0.1)+' '+(r*0.44)+' 0" ' +
+      'stroke="'+(grey ? "#eceff1" : "rgba(58,42,77,.8)")+'" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M'+(cx-r*0.52)+' '+(headY+2)+'q'+(r*0.2)+' '+(r*0.17)+' '+(r*0.4)+' 0M'+(cx+r*0.12)+' '+(headY+2)+'q'+(r*0.2)+' '+(r*0.17)+' '+(r*0.4)+' 0" ' +
+      'stroke="#7a4a2a" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M'+cx+' '+(headY+6)+'q8 15-2 24" stroke="rgba(140,84,40,.8)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="'+(cx-7)+'" cy="'+(headY+31)+'" r="3.4" fill="rgba(110,58,30,.75)"/>' +
+    '<circle cx="'+(cx+7)+'" cy="'+(headY+31)+'" r="3.4" fill="rgba(110,58,30,.75)"/>' +
+    '<ellipse cx="'+cx+'" cy="'+(headY+r*0.64)+'" rx="'+(r*0.19)+'" ry="'+(r*0.13)+'" fill="#8a4a3a"/>' +
+    '<ellipse cx="'+cx+'" cy="'+(headY+r*0.62)+'" rx="'+(r*0.11)+'" ry="'+(r*0.07)+'" fill="#4a2018"/>' +
+    '<circle cx="'+(cx-r*0.62)+'" cy="'+(headY+r*0.38)+'" r="'+(r*0.18)+'" fill="#ff9d8a" opacity=".5"/>' +
+    '<circle cx="'+(cx+r*0.62)+'" cy="'+(headY+r*0.38)+'" r="'+(r*0.18)+'" fill="#ff9d8a" opacity=".5"/>' +
+    (grey ? '<path d="M'+(cx-r*0.6)+' '+(headY+r*0.3)+'q'+(r*0.2)+' '+(r*0.14)+' '+(r*0.4)+' '+(r*0.06)+'M'+(cx+r*0.2)+' '+(headY+r*0.36)+'q'+(r*0.2)+' '+(r*0.08)+' '+(r*0.4)+' -'+(r*0.06)+'" stroke="rgba(140,84,40,.55)" stroke-width="3" fill="none" stroke-linecap="round"/>' : '') +
     (showTarget ?
-      '<g class="chest-sink"><ellipse cx="320" cy="274" rx="86" ry="58" fill="rgba(255,255,255,.26)"/>' +
+      /* placa de pecho desmontable que se hunde al comprimir */
+      '<g class="chest-sink"><ellipse cx="320" cy="274" rx="94" ry="64" fill="rgba(255,255,255,.20)" stroke="rgba(120,64,28,.55)" stroke-width="3" stroke-dasharray="9 7"/>' +
       '<circle cx="320" cy="274" r="62" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8" opacity=".95"/>' +
-      '<circle cx="320" cy="274" r="7" fill="#e4002b" stroke="#fff" stroke-width="3"/></g>' +
-      '<ellipse class="hand-shadow" cx="320" cy="314" rx="86" ry="30" fill="#000" opacity=".34"/>'
+      '<circle cx="320" cy="274" r="7" fill="#e4002b" stroke="#fff" stroke-width="3"/>' +
+      '<circle cx="392" cy="232" r="8" fill="#00c853" stroke="#fff" stroke-width="3"/></g>' +
+      '<ellipse class="hand-shadow" cx="320" cy="316" rx="88" ry="30" fill="#000" opacity=".34"/>'
       : '');
 }
 function handsScene(kind){
@@ -138,25 +198,20 @@ function handsScene(kind){
       handSVG(508, 384, 0.82, 78, 1, "skinG2", false);
   }
   return '<g class="press-hands">' +
-    forearmSVG(58, 452, 282, 366, 72, "#263238") +
-    forearmSVG(582, 452, 358, 366, 72, "#37474f") +
-    handSVG(320, 296, 1.1, -11, -1, "skinG2", false) +
-    handSVG(320, 264, 1.06, 13, 1, "skinG", true) +
-    /* puntas de la mano de abajo entre los dedos de la de arriba: entrelazados */
-    fingerSVG(282, 220, 34, 16, -16, "skinG2") +
-    fingerSVG(308, 212, 36, 16, -5, "skinG2") +
-    fingerSVG(334, 212, 36, 16, 6, "skinG2") +
-    fingerSVG(358, 220, 32, 16, 17, "skinG2") +
+    forearmSVG(74, 452, 286, 368, 58, "#263238") +
+    forearmSVG(566, 452, 354, 368, 58, "#37474f") +
+    /* mano de abajo: talón de la palma en el centro, dedos hacia arriba */
+    handSVG(314, 300, 1.04, -14, -1, "skinG2", false) +
+    /* mano de arriba agarrando: dedos entrelazados sobre la de abajo */
+    handSVG(328, 268, 1.0, 12, 1, "skinG", true) +
     '</g>';
 }
 function rcpAnimHTML(p){
   var cfg = ANIM_CFG[p.id];
   var beat = (60 / cfg.bpm).toFixed(3);
   return '<div class="animstage playing" id="animStage" style="--beat:' + beat + 's;--depth:' + cfg.depth + 'px">' +
-    '<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animación de compresiones en ' +
-      esc(p.t.toLowerCase()) + ': ' + esc(cfg.technique) + ', ' + esc(cfg.label) + '">' +
-    torsoScene(p.id, true) + handsScene(p.id) + '</svg>' +
-    '<div class="warn">Práctica educativa. En una emergencia real, llama al 112.</div></div>' +
+    munecoImg(p.id, "rcp-photo") +
+    '<div class="warn">Muñeco de prácticas · Emergencia real: 112</div></div>' +
     '<div class="anim-meta"><span>' + esc(cfg.technique) + '</span>' +
     '<span>Profundidad <b>' + esc(cfg.label.split("·")[1].trim()) + '</b></span>' +
     '<span>Ritmo <b>' + cfg.bpm + '/min</b></span>' +
@@ -172,12 +227,12 @@ function padSVG(x, y, rot, cls){
     '<path d="M8-24L-14 8h13l-7 20 24-34H3z" fill="#e64a19"/></g></g>';
 }
 function deaAnimHTML(){
-  return '<div class="animstage playing" id="animStage" style="--beat:.545s;--depth:0px">' +
+  return '<div class="animstage dea-stage playing" id="animStage" style="--beat:.545s;--depth:0px">' +
     '<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animación del DEA: encender, pegar los parches en el pecho, apartarse sin tocar y descarga">' +
-    torsoScene("adulto", false) +
-    '<path d="M150 356C190 300 205 258 228 214M158 372c96-6 190-22 252-48" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round"/>' +
-    padSVG(238, 202, -12, "dea-pad1") +
-    padSVG(432, 306, 14, "dea-pad2") +
+    '<image href="assets/imagen-b254b1b7bf.webp" x="0" y="-20" width="640" height="480" preserveAspectRatio="xMidYMid slice"/>' +
+    '<path d="M150 356C185 292 212 232 240 188M158 372c96-10 178-38 236-82" fill="none" stroke="#ffd54f" stroke-width="6" stroke-linecap="round"/>' +
+    padSVG(250, 174, -12, "dea-pad1") +
+    padSVG(404, 280, 14, "dea-pad2") +
     /* aparato DEA con pantalla, botón verde y altavoz */
     '<g><path d="M58 300a52 34 0 0 1 104 0" fill="none" stroke="#263238" stroke-width="14"/>' +
     '<rect x="28" y="296" width="164" height="124" rx="20" fill="#ff7043" stroke="#bf360c" stroke-width="5"/>' +
@@ -190,47 +245,25 @@ function deaAnimHTML(){
     '<path d="M66 314l-12 18h11l-6 14 20-22H68z" fill="#fff"/></g>' +
     /* manos levantadas: no tocar durante el análisis y la descarga */
     '<g class="dea-warn" opacity="0">' +
-      forearmSVG(30, -20, 92, 96, 52, "#263238") + handSVG(100, 118, 0.8, -14, -1, "skinG", false) +
-      forearmSVG(610, -20, 548, 96, 52, "#37474f") + handSVG(540, 118, 0.8, 14, 1, "skinG", false) +
       '<path d="M320 26l42 72h-84z" fill="#ffd54f" stroke="#14141f" stroke-width="6" stroke-linejoin="round"/>' +
       '<path d="M320 52v24" stroke="#14141f" stroke-width="8" stroke-linecap="round"/><circle cx="320" cy="87" r="5.5" fill="#14141f"/></g>' +
     '<path class="dea-flash" opacity="0" d="M336 150l20 52 56-12-38 44 46 32-58 6 12 56-40-44-40 44 12-56-58-6 46-32-38-44 56 12z" fill="#fff59d" stroke="#ffb300" stroke-width="4" stroke-linejoin="round"/>' +
     '</svg>' +
-    '<div class="warn">Práctica educativa. En una emergencia real, llama al 112 y sigue las órdenes del DEA.</div></div>' +
+    '<div class="warn">Muñeco de prácticas · Sigue las órdenes del DEA</div></div>' +
     '<div class="dea-caps"><span>1 · Encender</span><span>2 · Parches</span><span>3 · ¡Apartarse!</span><span>4 · Descarga</span></div>' +
     '<div class="animcontrols"><button type="button" id="animPlay" class="on">❚❚ Pausar</button>' +
     '<button type="button" id="animRhythm" class="on">♪ Sonido</button></div>';
 }
 function chokeAnimHTML(){
   return '<div class="animstage playing" id="animStage" style="--beat:1.2s;--depth:6px">' +
-    '<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Maniobra de Heimlich: brazos alrededor de la cintura y puño sobre el ombligo, tirando hacia dentro y hacia arriba">' +
-    sceneDefs() +
-    '<rect width="640" height="440" fill="url(#floorG)"/>' +
-    '<ellipse cx="320" cy="424" rx="230" ry="24" fill="rgba(0,0,0,.38)"/>' +
-    /* socorrista detrás, asomando por el hombro */
-    '<circle cx="196" cy="104" r="46" fill="url(#skinG2)"/>' +
-    '<path d="M150 98a46 46 0 0 1 92 0l-8-28h-68z" fill="#263238"/>' +
-    '<circle cx="180" cy="106" r="4.5" fill="#241047"/><circle cx="212" cy="106" r="4.5" fill="#241047"/>' +
-    '<path d="M150 440c4-110 18-190 46-238l44 26c-22 56-30 130-30 212z" fill="#263238"/>' +
-    /* persona atragantada de frente, manos en la garganta */
-    '<path d="M222 440c2-130 12-222 42-272 16-28 96-28 112 0 30 50 40 142 42 272z" fill="#00b39b"/>' +
-    '<path d="M222 440c2-130 12-222 42-272 6-10 18-17 34-21-18 92-24 190-22 293z" fill="rgba(255,255,255,.2)"/>' +
-    '<rect x="298" y="118" width="44" height="48" rx="16" fill="url(#skinG2)"/>' +
-    '<circle cx="320" cy="86" r="54" fill="url(#skinG)"/>' +
-    '<path d="M266 80a54 54 0 0 1 108 0l-10-32h-78z" fill="#3a2a4d"/>' +
-    '<circle cx="300" cy="88" r="5" fill="#241047"/><circle cx="340" cy="88" r="5" fill="#241047"/>' +
-    '<ellipse cx="320" cy="116" rx="11" ry="14" fill="#a34a3e"/>' +
-    handSVG(282, 158, 0.62, -38, -1, "skinG", true) +
-    handSVG(358, 158, 0.62, 38, 1, "skinG", true) +
-    /* brazos del socorrista rodeando la cintura y puño sobre el ombligo */
-    '<g class="press-hands">' +
-    '<path d="M196 250c34 44 72 66 112 72l-6 44c-52-8-98-36-132-78z" fill="url(#skinG2)" stroke="rgba(122,66,32,.45)" stroke-width="2"/>' +
-    '<path d="M444 250c-34 44-72 66-112 72l6 44c52-8 98-36 132-78z" fill="url(#skinG)" stroke="rgba(122,66,32,.45)" stroke-width="2"/>' +
-    '<circle cx="320" cy="332" r="34" fill="url(#skinG)" stroke="rgba(122,66,32,.55)" stroke-width="2.5"/>' +
-    '<path d="M296 316q24-14 48 0M292 338q28 14 56 0" stroke="rgba(146,82,44,.6)" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
-    '<path d="M320 262v-34M302 244l18-18 18 18" stroke="#ffd54f" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '</g></svg>' +
-    '<div class="warn">Puño sobre el ombligo: tira hacia dentro y hacia arriba. Si no se resuelve, llama al 112.</div></div>' +
+    munecoImg("adulto", "rcp-photo") +
+    '<div class="heim-overlay"><svg viewBox="0 0 640 440" preserveAspectRatio="none" aria-hidden="true">' +
+    '<g class="heim-fist">' +
+    '<ellipse cx="320" cy="372" rx="72" ry="34" fill="rgba(255,213,79,.20)" stroke="#ffd54f" stroke-width="6" stroke-dasharray="11 8"/>' +
+    '<ellipse cx="320" cy="372" rx="26" ry="13" fill="#ffd54f"/>' +
+    '<path d="M320 330v-52M296 302l24-26 24 26" stroke="#ffd54f" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g></svg></div>' +
+    '<div class="warn">Muñeco de prácticas · Puño sobre el ombligo: dentro y arriba</div></div>' +
     '<div class="anim-meta"><span>5 golpes en la espalda</span><span>5 compresiones abdominales</span><span>Alterna hasta que salga</span></div>' +
     '<div class="animcontrols"><button type="button" id="animPlay" class="on">❚❚ Pausar</button></div>';
 }
@@ -317,7 +350,7 @@ function renderPrep(){
   optsEl.className = "opts opts-detail";
   optsEl.innerHTML = stepsHTML(
     {t:"RCP · " + currentPerson.t, steps:currentPerson.steps},
-    personSVG(currentPerson.id), currentPerson.s, rcpAnimHTML(currentPerson));
+    munecoImg(currentPerson.id, "phead-photo"), currentPerson.s, rcpAnimHTML(currentPerson));
   wireAnim("rcp", ANIM_CFG[currentPerson.id].bpm);
   wirePrep("Entendido, a actuar");
 }

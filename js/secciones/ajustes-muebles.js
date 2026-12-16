@@ -1,4 +1,5 @@
-
+/* js/secciones/ajustes-muebles.js
+   ---- Muebles pixel art: carrusel circular pseudo-3D ---- */
 var FURNITURE = [
   {name:"Silla", pal:{W:"#8d5a2b",w:"#c98a4b",C:"#00b39b",c:"#00796b"}, map:[
     "......WWWWWWWW......",

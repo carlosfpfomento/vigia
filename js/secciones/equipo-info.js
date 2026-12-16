@@ -1,4 +1,5 @@
-
+/* js/secciones/equipo-info.js
+   ================= Información de la app (texto completo) ================= */
 function appInfoText(){
   var lines = [];
   lines.push("VIGÍA — prevención y primeros auxilios");
@@ -16,15 +17,20 @@ function appInfoText(){
   lines.push("");
   lines.push("1) TEORÍA — Recorrido guiado (señales, EPIs, riesgos por puesto y protocolos,");
   lines.push("   con temas dentro y preguntas al final de cada tema) y Mini práctica.");
-  lines.push("2) RCP — Aprende RCP (elige bebé, niño, adolescente, adulto o persona mayor;");
-  lines.push("   secuencia guiada, animación de manos y práctica del ritmo con la víctima");
-  lines.push("   reaccionando en vivo: ECG, cara y vida según comprimes), Emergencias");
-  lines.push("   (DEA y atragantamiento juntos) y Minijuego (Ritmo RCP tipo osu!: Shift para");
+  lines.push("2) RCP — Aprende RCP practicando con muñecos de entrenamiento (bebé, niño,");
+  lines.push("   adolescente, adulto y persona mayor: elige muñeco, mira las manos y haz");
+  lines.push("   tú las 30 compresiones y 2 ventilaciones, con ECG y vida reaccionando");
+  lines.push("   según tu ritmo), Emergencias (DEA y atragantamiento, breve) y Minijuego");
+  lines.push("   (Ritmo RCP tipo osu!: Shift para");
   lines.push("   agacharse y Espacio al cerrar el anillo, patrones variados (rachas, cruces,");
   lines.push("   círculos, notas de mantener y sliders en Reflejos), combo con multiplicador,");
   lines.push("   efectos al acertar y la víctima salvándose o muriendo según tu ritmo).");
   lines.push("3) MINIJUEGOS — Entrena en la obra (detecta los 6 riesgos tocándolos y evacua");
   lines.push("   por la ruta segura), Esquiva las cajas (reflejos con tu personaje),");
+  lines.push("   DEA contrarreloj (3 víctimas: encender, parches en clavícula derecha y");
+  lines.push("   costado izquierdo, apartarse, descarga y compresiones), Memoria de");
+  lines.push("   señales (6 parejas de señales y EPI) y Heimlich por ritmo (5 golpes y");
+  lines.push("   5 compresiones abdominales al compás hasta que sale el objeto),");
   lines.push("   Jefe final (combate por turnos contra EL JEFE que examina, con su foto:");
   lines.push("   preguntas para bajarle la vida y corazón que esquiva sus ataques) y");
   lines.push("   Mundo VIGÍA (aventura 2D de explorar: 6 zonas enormes conectadas —");

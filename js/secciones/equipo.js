@@ -1,4 +1,5 @@
-
+/* js/secciones/equipo.js
+   ---- Equipo: personal, información y código ---- */
 function copyText(text, btn){
   var done = function(){
     var old = btn.textContent;
@@ -29,8 +30,8 @@ function renderEquipo(){
     optsEl.innerHTML = "";
     var grid = document.createElement("div");
     grid.className = "subgrid count-2";
-    [{t:"Personal", s:"Nombre y trabajo de cada persona, editables", icon:"team", tab:"personal", tag:"El grupo"},
-     {t:"Para clase", s:"Información de la app y código explicado, juntos", icon:"doc", tab:"clase", tag:"Bitácora y exposición"}
+    [{t:"Personal", s:"Nombre y trabajo de cada persona, editables", icon:"team", tab:"personal", tag:"El grupo", img:"assets/imagen-23aa2b4f62.jpg"},
+     {t:"Para clase", s:"Información de la app y código explicado, juntos", icon:"doc", tab:"clase", tag:"Bitácora y exposición", img:"assets/imagen-124863a2fa.webp"}
     ].forEach(function(o, i){
       grid.appendChild(subPanel(o, i, o.tag, null, function(){
         equipoTab = o.tab; playSound("clang"); buzz(12); renderView(true);

@@ -1,12 +1,13 @@
-
+/* js/secciones/ajustes.js
+   ---- Ajustes: Galería (personaje + muebles) y básicos, juntados ---- */
 function renderAjustes(){
   setHead("Ajustes", screenMode.desc);
   optsEl.className = "opts";
   optsEl.innerHTML = "";
   var grid = document.createElement("div");
   grid.className = "subgrid count-2";
-  [{t:"Galería", s:"Tu personaje y los muebles pixel art, en grande", icon:"helmet", tag:"Tu diseño"},
-   {t:"Ajustes básicos", s:"Sonido, volumen, vibración, movimiento y pantalla", icon:"gear", tag:"Opciones"}
+  [{t:"Galería", s:"Tu personaje y los muebles pixel art, en grande", icon:"helmet", tag:"Tu diseño", img:"assets/imagen-708fd52337.png"},
+   {t:"Ajustes básicos", s:"Sonido, volumen, vibración, movimiento y pantalla", icon:"gear", tag:"Opciones", img:"assets/imagen-242f227b96.webp"}
   ].forEach(function(o, i){
     grid.appendChild(subPanel(o, i, o.tag, null, function(){
       view = o.t === "Galería" ? "personaje" : "ajustesbasicos";
@@ -41,11 +42,11 @@ function renderAjustesBasicos(){
   var grid = document.createElement("div");
   grid.className = "basic-list";
   var rows = [
-    {key:"sound", icon:"sound", t:"Sonido de obra", s:"Martillo, taladro y prevención, cómodos de oír",
+    {key:"sound", icon:"sound", img:"assets/imagen-b254b1b7bf.webp", t:"Sonido de obra", s:"Martillo, taladro y prevención, cómodos de oír",
      after:function(){ if(settings.sound) playSound("drill"); }},
-    {key:"vibration", icon:"vibe", t:"Vibración", s:"Pequeño toque háptico en el móvil",
+    {key:"vibration", icon:"vibe", img:"assets/imagen-19b70e9f03.webp", t:"Vibración", s:"Pequeño toque háptico en el móvil",
      after:function(){ if(settings.vibration) buzz(30); }},
-    {key:"calm", icon:"calm", t:"Movimiento reducido", s:"Quita barridos y animaciones",
+    {key:"calm", icon:"calm", img:"assets/imagen-242f227b96.webp", t:"Movimiento reducido", s:"Quita barridos y animaciones",
      after:function(){ document.body.classList.toggle("calm", settings.calm); }}
   ];
   rows.forEach(function(r, i){
@@ -62,7 +63,7 @@ function renderAjustesBasicos(){
     b.setAttribute("aria-pressed", settings[r.key] ? "true" : "false");
     grid.appendChild(b);
   });
-  var vol = {icon:"sound", t:"Volumen", s:"Intensidad de los sonidos: " + Math.round(settings.volume * 100) + "%"};
+  var vol = {icon:"sound", img:"assets/imagen-78cf1d3d4b.webp", t:"Volumen", s:"Intensidad de los sonidos: " + Math.round(settings.volume * 100) + "%"};
   grid.appendChild(subPanel(vol, 3, "Audio", '<span class="sp-go" aria-hidden="true">' + Math.round(settings.volume * 100) + '</span>', function(){
     var steps = [0.25, 0.5, 0.7, 1];
     var i = steps.indexOf(settings.volume);
@@ -72,7 +73,7 @@ function renderAjustesBasicos(){
     renderAjustesBasicos(); setOpt(3, false);
     if(optEls[3]) optEls[3].focus({preventScroll:true});
   }));
-  grid.appendChild(subPanel({icon:"full", t:"Pantalla completa", s:"Oculta las barras del navegador"}, 4, "Pantalla", null, function(){
+  grid.appendChild(subPanel({icon:"full", img:"assets/imagen-124863a2fa.webp", t:"Pantalla completa", s:"Oculta las barras del navegador"}, 4, "Pantalla", null, function(){
     playSound("saw");
     if(document.fullscreenElement){ document.exitFullscreen(); }
     else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }

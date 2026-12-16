@@ -1,4 +1,5 @@
-
+/* js/secciones/ajustes-personaje.js
+   ---- Personaje pixel art: diseño conceptual de Carlos ---- */
 var CHAR_DIRS = ["frente","derecha","espalda","izquierda"];
 var CHAR_LABEL = {frente:"De frente", derecha:"De lado · derecha", espalda:"De espalda", izquierda:"De lado · izquierda"};
 var charDir = "frente", charWalking = true, charFrame = 0, charDoorOpen = false;
