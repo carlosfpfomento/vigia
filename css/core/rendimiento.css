@@ -1,10 +1,21 @@
-
+/* css/core/rendimiento.css : nada se anima en segundo plano */
   body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{
     animation-play-state:paused!important}
+  .detail-steps .phead img.phead-photo{width:76px;height:62px;object-fit:cover;
+    object-position:50% 34%;border-radius:10px;flex:0 0 auto;box-shadow:0 8px 18px rgba(0,0,0,.32)}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   }
   body.calm *,body.calm *::before,body.calm *::after{
     animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+
+  /* css/submenus.css
+     ============================================================
+     SISTEMA UNIFICADO DE SUBMENÚS (mismo juego en todas partes)
+     Fondo claro con semitonos, paneles inclinados con corte
+     diagonal, selección con borde blanco y barra negra inferior,
+     igual que el menú principal. El color de cada categoría es
+     solo el acento de sus paneles.
+     ============================================================ */
 
   
