@@ -1,11 +1,4 @@
-/* css/submenus.css
-     ============================================================
-     SISTEMA UNIFICADO DE SUBMENÚS (mismo juego en todas partes)
-     Fondo claro con semitonos, paneles inclinados con corte
-     diagonal, selección con borde blanco y barra negra inferior,
-     igual que el menú principal. El color de cada categoría es
-     solo el acento de sus paneles.
-     ============================================================ */
+
 
   /* ---- Menú principal: acabado de calidad ---- */
   .tile::before{background:
@@ -618,7 +611,7 @@
   .tut-feedback{margin-top:12px;font-weight:900;font-size:16px;color:#7dffbe;min-height:1.2em}
   .tut-feedback.bad{color:#ff9d8a}
   .tut-guide{position:absolute;z-index:5;left:1.5%;top:15%;height:min(38%,340px);pointer-events:none;
-    filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+    }
   .tut-guide svg{height:100%;width:auto;display:block}
   /* Selector de persona dentro del tutorial: figuras enormes */
   .tut-people{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);
@@ -889,22 +882,22 @@
 
   /* ---- Pixel art exacto de Carlos (imágenes incrustadas) ---- */
   .char-sprite img,.tut-guide img,.dodge-hero img{height:100%;width:auto;display:block;
-    image-rendering:pixelated;filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+    image-rendering:pixelated}
   /* Animación de caminar: hoja 4x4 (frente, izquierda, derecha, espalda) */
   .walk-sheet{height:100%;aspect-ratio:190/351;margin:0 auto;
-    background-image:url(../assets/imagen-01-b89a267935.webp);
+    background-image:url(../assets/imagen-6305c9a0a3.webp);
     background-size:400% 400%;background-repeat:no-repeat;
-    image-rendering:pixelated;filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+    image-rendering:pixelated}
   .taquilla{position:absolute;left:4%;bottom:13%;height:min(52%,430px);z-index:2;
-    image-rendering:pixelated;filter:drop-shadow(0 18px 20px rgba(0,0,0,.5));
+    image-rendering:pixelated;
     transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
   .taquilla.open{transform:scale(1.04)}
   .tarjeta-img{position:absolute;right:4.5%;bottom:34%;width:min(19%,210px);z-index:2;
     image-rendering:pixelated;transform:rotate(5deg);animation:cardFloat 2.6s ease-in-out infinite;
-    filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+    }
   .guantes{position:absolute;right:3.5%;bottom:14%;z-index:2;display:flex;gap:6px}
   .guantes img{height:min(17dvh,140px);width:auto;image-rendering:pixelated;
-    filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+    }
   .equip-panel{position:absolute;inset:0;z-index:12;display:none;padding:74px 18px 96px;
     background:rgba(8,12,24,.92);backdrop-filter:blur(6px)}
   .equip-panel.open{display:block}
@@ -922,8 +915,8 @@
     clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
     background:radial-gradient(110% 140% at 72% 0%,#6b4a1f 0%,#2a1a08 55%,#120a04 100%);
     box-shadow:0 24px 52px rgba(20,20,40,.5)}
-  .boss-photo{position:absolute;right:0;top:0;height:100%;width:min(48%,560px);object-fit:cover;
-    object-position:50% 12%;z-index:1;filter:saturate(1.05)}
+  .boss-photo{position:absolute;right:0;top:0;height:100%;width:min(48%,560px);object-fit:contain;
+    object-position:50% 50%;z-index:1;filter:saturate(1.05)}
   .boss-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
     background:linear-gradient(90deg,rgba(10,6,2,.88) 0%,rgba(10,6,2,.45) 46%,transparent 72%),
                linear-gradient(0deg,rgba(10,6,2,.72) 0%,transparent 42%)}
@@ -955,7 +948,7 @@
     .guantes img{height:10dvh}
     .equip-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
     .equip-panel{padding:64px 12px 92px}
-    .boss-photo{width:100%;opacity:.92}
+    .boss-photo{width:100%;opacity:.92;object-fit:contain;object-position:50% 0}
     .boss-stage::after{background:linear-gradient(0deg,rgba(10,6,2,.9) 0%,rgba(10,6,2,.35) 55%,transparent 80%)}
     .boss-arena{left:50%;transform:translateX(-50%);top:15%;width:92%;height:38%}
     .boss-bar{min-width:150px;padding:8px 13px}
@@ -1003,11 +996,11 @@
   .game-hud b.fire{color:#ff5722;animation:comboFire .35s ease-in-out infinite alternate}
   @keyframes comboFire{from{transform:scale(1)}to{transform:scale(1.22)}}
   .boss-mini{position:absolute;z-index:6;left:3%;bottom:31%;height:min(24%,210px);width:auto;
-    image-rendering:pixelated;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));
+    image-rendering:pixelated;
     animation:cardFloat 2.8s ease-in-out infinite;pointer-events:none}
   .boss-heart{width:58px;height:86px}
   .boss-heart img{height:100%;width:auto;display:block;margin:0 auto;image-rendering:pixelated;
-    filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+    }
   .boss-heart span{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);
     color:#ff2e4d;font-size:24px;text-shadow:0 0 12px rgba(255,46,77,.95)}
   @media (max-width:720px){
@@ -1016,3 +1009,5 @@
     .boss-mini{display:none}
     .boss-heart{width:46px;height:68px}
   }
+
+  

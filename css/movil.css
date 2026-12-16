@@ -1,7 +1,4 @@
-/* css/movil.css
-     ============================================================
-     MÓVIL MÁS COMPACTO (mismo diseño, solo tamaños y espacios)
-     ============================================================ */
+
   @media (max-width:720px){
     .stage{padding:9px 11px 8px;gap:8px}
     header{min-height:40px}
