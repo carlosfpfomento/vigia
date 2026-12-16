@@ -1,4 +1,6 @@
-
+/* js/mundo/musica.js : musiquita RPG chiptune con WebAudio, sin archivos.
+   Bucle agradable que cambia de tempo, tono y timbre por zona; suena
+   bajita bajo los efectos y respeta sonido y volumen de Ajustes. */
 var mundoMusic = {timer:null, step:0, nextAt:0, zone:"vestuarios", gain:null};
 var MUNDO_MUSIC_ZONES = {
   vestuarios:{tempo:112, transpose:0,  wave:"square",   arp:[0,4,7,12]},
@@ -155,6 +157,7 @@ function mundoChoose(i){
     btns[i].classList.add("good");
     MUNDO.correct++;
     MUNDO.points += 10;
+    mundoGainCoins(2); mundoGainXp(8);
     playSound("success"); buzz(14);
     if(page.onCorrect) page.onCorrect();
     mundoHUD();
@@ -258,6 +261,10 @@ function mundoCollides(x, y){
     o = MUNDO_OBSTACLES[i];
     if(x + hw > o.x && x - hw < o.x + o.w && bottom > o.y + 0.35 && top < o.y + o.h) return true;
   }
+  for(i=0;i<MUNDO_RPG_GATES.length;i++){
+    o = MUNDO_RPG_GATES[i];
+    if(!mFlag(o.id) && x + hw > o.x && x - hw < o.x + o.w && bottom > o.y + 0.35 && top < o.y + o.h) return true;
+  }
   for(i=0;i<MUNDO_SPOTS.length;i++){
     o = MUNDO_SPOTS[i];
     if(o.kind === "npc" || o.kind === "chest" || o.kind === "trophy"){
@@ -332,6 +339,23 @@ function mundoStep(dt, now){
       mundoToast(z.name);
       mundoMusicZone(z.id);
     }
+  }
+  /* RPG: estrellas coleccionables al pasar por encima */
+  if(!blocked && MUNDO.started){
+    mundoRpgEnsure();
+    for(var si=0;si<MUNDO_STARS.length;si++){
+      var star = MUNDO_STARS[si];
+      if(!mFlag(star.id) && Math.hypot(star.x - MUNDO.x, star.y - MUNDO.y) < 0.6){
+        MUNDO.flags[star.id] = true;
+        playSound("success"); buzz(12);
+        mundoGainCoins(5); mundoGainXp(10);
+        mundoToast("★ Estrella de prevención " + mundoStarsGot() + "/12 · +5 tuercas");
+        mundoHUD();
+      }
+    }
+    var zoneNow = mundoZoneAt(MUNDO.x, MUNDO.y);
+    if(zoneNow) MUNDO.flags["visita_" + zoneNow.id] = true;
+    mundoMaybeEvent();
   }
   /* peligros en el suelo */
   if(!blocked && now > MUNDO.invulnUntil){
@@ -626,6 +650,27 @@ function mundoDraw(now){
     });
   }
 
+  /* ---- RPG: estrellas coleccionables y puerta de energía ---- */
+  MUNDO_STARS.forEach(function(star){
+    if(mFlag(star.id)) return;
+    var bobS = Math.floor(now/320 + star.x) % 2 ? unit*2 : 0;
+    mundoAtlasDraw(ctx, "star", sx(star.x)-tile*0.34, sy(star.y)-tile*0.72-bobS, tile*0.68, tile*0.68);
+    if(Math.floor(now/300) % 2){
+      px(sx(star.x)+tile*0.34, sy(star.y)-tile*0.8-bobS, unit*2, unit*2, "#fff59d");
+      px(sx(star.x)-tile*0.46, sy(star.y)-tile*0.5-bobS, unit*2, unit*2, "#fff59d");
+    }
+  });
+  MUNDO_RPG_GATES.forEach(function(gate){
+    if(mFlag(gate.id)) return;
+    var gx = sx(gate.x), gy = sy(gate.y), gw = gate.w*tile, gh = gate.h*tile;
+    px(gx, gy, gw, gh, "rgba(33,150,243,.28)");
+    for(var barY=0;barY<gh;barY+=unit*5){
+      px(gx, gy+barY, gw, unit*2, Math.floor(now/220)%2 ? "#64b5f6" : "#2196f3");
+    }
+    px(gx, gy, unit*2, gh, "#0d47a1"); px(gx+gw-unit*2, gy, unit*2, gh, "#0d47a1");
+    mundoAtlasDraw(ctx, "key", gx-tile*0.28, gy+gh/2-tile*0.42, tile*0.85, tile*0.85);
+  });
+
   /* ---- entidades ordenadas por profundidad ---- */
   var ents = [];
   MUNDO_DECOR.forEach(function(o){
@@ -668,7 +713,7 @@ function mundoDrawObstacle(ctx, o, sx, sy, tile, unit){
       Math.max(unit,Math.round(pw/unit)*unit), Math.max(unit,Math.round(ph/unit)*unit));
   }
   mundoPixelShadow(ctx, x+w/2, bottom-unit*3, w*0.9, unit);
-  var atlasMap = {cone:"cone", plant:"plant-pot", scaffold:"scaffold", machine:"machine",
+  var atlasMap = {cone:"cone", plant:"plant-pot", hedge:"bush", cratewall:"crate", scaffold:"scaffold", machine:"machine",
     shelf:"shelf", forklift:"forklift", desk:"desk", bed:"bed", tree:"tree", bush:"bush",
     flowers:"flowers", rock:"rock", house:"house", fence:"fence", lamp:"lamp", barrel:"barrel",
     extinguisher:"extinguisher", ladder:"ladder", toolbox:"toolbox", sofa:"sofa", wardrobe:"wardrobe"};
@@ -698,7 +743,7 @@ function mundoDrawObstacle(ctx, o, sx, sy, tile, unit){
     px(x+w-unit*6, y+h*0.72, unit*3, h*0.28, "#4e2f16");
   } else if(atlasMap[o.type]){
     var name = atlasMap[o.type];
-    if(o.type === "shelf" || o.type === "fence"){
+    if(o.type === "shelf" || o.type === "fence" || o.type === "hedge" || o.type === "cratewall"){
       var n2 = Math.max(1, Math.round(o.w / 1.6));
       for(var j=0;j<n2;j++) mundoAtlasDraw(ctx, name, x+j*w/n2, bottom-h*1.35, w/n2, h*1.35);
     } else if(o.type === "desk" || o.type === "bed" || o.type === "sofa" || o.type === "house"){
@@ -727,7 +772,11 @@ var MUNDO_NPC_LOOK = {
   sara:{dir:"miniFrente", acc:"glasses", accColor:"#fb8c00"},
   luis:{dir:"miniDerecha", acc:"none", accColor:"#00897b"},
   nora:{dir:"miniFrente", acc:"cross", accColor:"#e4002b"},
-  ivan:{dir:"miniIzquierda", acc:"cross", accColor:"#00acc1"}
+  ivan:{dir:"miniIzquierda", acc:"cross", accColor:"#00acc1"},
+  teo:{dir:"miniFrente", acc:"cap", accColor:"#e4002b"},
+  nia:{dir:"miniIzquierda", acc:"bun", accColor:"#ab47bc"},
+  bruno:{dir:"miniDerecha", acc:"beard", accColor:"#37474f"},
+  alba:{dir:"miniFrente", acc:"glasses", accColor:"#26a69a"}
 };
 var MUNDO_CHEST_SPRITE = {
   "cofre-casco":"casco", "cofre-guantes":"guanteDelante", "cofre-gafas":"cabeza",
@@ -738,7 +787,8 @@ var MUNDO_OBJECT_ICON = {
   "riesgo-andamio":"hammer", "riesgo-cable":"wrench", "riesgo-carga":"shield",
   "riesgo-taladro":"drill", "riesgo-estanteria":"ladder", "riesgo-carretilla":"forklift",
   "puesto-silla":"chair", "puesto-pantalla":"desk", "puesto-cables":"toolbox",
-  "exam-dea":"dea", "exam-rcp":"mannequin", "exam-atrag":"medkit"
+  "exam-dea":"dea", "exam-rcp":"mannequin", "exam-atrag":"medkit",
+  "llave-bruno":"wrench"
 };
 function mundoDrawSpot(ctx, s, sx, sy, tile, unit, now){
   var x = sx(s.x), y = sy(s.y);
@@ -777,12 +827,24 @@ function mundoDrawSpot(ctx, s, sx, sy, tile, unit, now){
     mundoAtlasDraw(ctx, opened ? "chest-open" : "chest-closed", x-tile*0.55, y-tile*0.5, tile*1.1, tile*1.1);
     if(!opened){
       var bobY = Math.floor(now/320) % 2 ? unit*2 : 0;
-      mundoSpriteDraw(ctx, MUNDO_CHEST_SPRITE[s.id] || "casco", x, y-tile*0.62-bobY, tile*0.62);
+      if(s.secret) mundoAtlasDraw(ctx, s.icon || "star", x-tile*0.31, y-tile*1.24-bobY, tile*0.62, tile*0.62);
+      else mundoSpriteDraw(ctx, MUNDO_CHEST_SPRITE[s.id] || "casco", x, y-tile*0.62-bobY, tile*0.62);
       if(Math.floor(now/300) % 2){
         px(x+tile*0.5, y-tile*1.05, unit*2, unit*2, "#fff59d");
         px(x-tile*0.62, y-tile*0.8, unit*2, unit*2, "#fff59d");
       }
     }
+  } else if(s.kind === "lever"){
+    var leverDone = mFlag("puertaEnergia");
+    px(x-tile*0.3, y+tile*0.18, tile*0.6, tile*0.3, "#37474f");
+    px(x-tile*0.3, y+tile*0.18, tile*0.6, unit*2, "#78909c");
+    var tilt = leverDone ? tile*0.22 : -tile*0.22;
+    for(var li=0;li<6;li++){
+      px(x + tilt*li/6 - unit, y+tile*0.2 - li*tile*0.13, unit*2, tile*0.14, "#cfd8dc");
+    }
+    px(x+tilt-tile*0.16, y-tile*0.78, tile*0.32, tile*0.32, s.color);
+    px(x+tilt-tile*0.16, y-tile*0.78, tile*0.32, unit*2, "rgba(255,255,255,.55)");
+    if(near) mundoPill(ctx, s.name, x, y-tile*1.08, tile, "rgba(5,6,13,.88)", "#fff");
   } else if(s.kind === "save"){
     mundoSpriteDraw(ctx, "taquillaCerrada", x, y+tile*0.5, tile*1.7);
     var starBob = Math.floor(now/300) % 2 ? unit*2 : 0;

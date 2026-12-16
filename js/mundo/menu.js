@@ -1,4 +1,4 @@
-
+/* js/mundo/menu.js : pausa, misiones, equipo, historia y pantalla completa */
 function mundoOverlayCard(html){
   mundoEls.overlay.innerHTML = '<div class="mundo-card">' + html + '</div>';
   mundoEls.overlay.classList.add("show");
@@ -23,7 +23,7 @@ function mundoShowPause(){
     '<div class="star">★</div><h2>Menú del juego</h2>' +
     '<p style="text-align:center">Misión: ' + esc(mundoObjective()) + '<br>' +
     'Sellos ' + mundoSellos() + '/5 · Equipo ' + MUNDO.items.length + '/7 · Puntos ' + MUNDO.points +
-    ' · Vida ' + MUNDO.hp + '/' + MUNDO.maxHp + '</p>' +
+    ' · Vida ' + MUNDO.hp + '/' + MUNDO.maxHp + '</p>' + mundoRpgStatsHTML() +
     '<div class="mundo-menu">' +
       '<button type="button" data-mact="seguir"><b>▶</b>Seguir jugando</button>' +
       '<button type="button" data-mact="misiones"><b>★</b>Misiones</button>' +
@@ -44,7 +44,7 @@ function mundoShowMissions(){
   mundoOverlayCard(
     '<h2>Misiones</h2><p style="text-align:center">Ahora: <b style="color:#ffd54f">' +
     esc(mundoObjective()) + '</b></p>' +
-    '<ul class="mundo-missions">' + items + '</ul>' +
+    '<ul class="mundo-missions">' + items + '</ul>' + mundoEncargosHTML() + mundoBadgesHTML() +
     '<div class="mundo-menu"><button type="button" data-mact="seguir"><b>▶</b>Seguir jugando</button>' +
     '<button type="button" data-mact="menu"><b>☰</b>Volver al menú</button></div>');
   var list = mundoEls.overlay.querySelector(".mundo-missions");
@@ -62,7 +62,7 @@ function mundoShowItems(){
   mundoOverlayCard(
     '<h2>Equipo y objetos</h2><p style="text-align:center">Tu equipo de Vigía: ' +
     MUNDO.items.length + '/7 piezas y ' + mundoSellos() + '/5 sellos.</p>' +
-    '<div class="mundo-items">' + items + '</div>' +
+    '<div class="mundo-items">' + items + '</div>' + mundoRpgStatsHTML() + mundoBadgesHTML() +
     '<div class="mundo-menu"><button type="button" data-mact="seguir"><b>▶</b>Seguir jugando</button>' +
     '<button type="button" data-mact="menu"><b>☰</b>Volver al menú</button></div>');
 }

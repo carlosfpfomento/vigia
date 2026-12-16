@@ -1,4 +1,4 @@
-
+/* ---------- js/mundo/npc.js : diálogos, preguntas y personajes ---------- */
 function mPage(who, text){ return {who:who, text:text}; }
 /* Pregunta tipo test: si fallas, explica y puedes reintentar */
 function mQuiz(who, question, options, okIndex, explain, onCorrect){
@@ -30,7 +30,9 @@ function mSaveSpot(id, x, y, zoneName){
       playSound("monitor"); buzz(16);
       mundoSay([mPage("★ Punto de guardado",
         zoneName + ". Vida restaurada del todo. Si te haces daño, reaparecerás aquí. " +
-        "Sellos: " + mundoSellos() + "/5 · Equipo: " + MUNDO.items.length + "/7 · Puntos: " + MUNDO.points + ".")]);
+        "Sellos: " + mundoSellos() + "/5 · Equipo: " + MUNDO.items.length + "/7 · Nivel " +
+        mundoLevel() + " (" + mundoLevelTitle() + ") · Tuercas: " + MUNDO.coins +
+        " · Estrellas: " + mundoStarsGot() + "/12.")]);
       mundoHUD();
     }};
 }
@@ -349,6 +351,7 @@ var MUNDO_SPOTS = [
       ], function(){
         MUNDO.flags.selloHospital = true;
         MUNDO.points += 25;
+        mundoGainCoins(25); mundoGainXp(50);
         MUNDO.quest = 17;
         MUNDO.finished = true;
         playSound("success"); buzz([20,60,20,60,40]);
@@ -416,36 +419,3 @@ var MUNDO_SPOTS = [
   mSaveSpot("save-hospital", 35.5, 45.5, "El Hospital")
 ];
 
-
-function mFurnitureSpot(id,x,y,icon,name,text){
-  return {id:id, kind:"furniture", x:x, y:y, icon:icon, name:name, prompt:"Mirar: " + name,
-    act:function(){ mundoSay([mPage(name, text)]); }};
-}
-MUNDO_SPOTS.push(
-  mFurnitureSpot("mueble-mesa-vest",16.5,36.5,"table","Mesa de vestuarios",
-    "Sobre la mesa, el parte del día firmado por Marta: «Sin incidentes». Alguien ha dibujado una estrella junto a tu nombre."),
-  mFurnitureSpot("mueble-silla-oficina",76.5,31.5,"chair","Silla regulable",
-    "Silla con respaldo lumbar y ruedas que no chirrían. Sara la regula cada mañana: pies planos y rodillas a 90 grados."),
-  mFurnitureSpot("mueble-sofa-oficina",77.8,36.8,"sofa","Sofá de la oficina",
-    "El sofá de las pausas activas. Cinco minutos aquí, mirando lejos, y la espalda lo nota. Historia del centro: este sofá llegó el día que se inauguró la Oficina."),
-  mFurnitureSpot("mueble-ventana-oficina",72.5,27.2,"window","Ventana de la oficina",
-    "Desde aquí se ve la Obra entera. El antiguo Vigía marcaba en el cristal, con un rotulador, dónde estaba cada riesgo."),
-  mFurnitureSpot("mueble-espada-oficina",91.5,36.5,"sword","Vitrina de la espada",
-    "Una espada de entrenamiento en su vitrina, con un cartel: «La herramienta más afilada es la que se guarda bien». Nadie la toca sin guantes."),
-  mFurnitureSpot("mueble-escalera-taller",36.8,5.6,"ladder","Escalera del taller",
-    "Escalera firme, con peldaños antideslizantes. Lucía insiste: nada de trepar por estanterías ni sillas con ruedas."),
-  mFurnitureSpot("mueble-herramientas-taller",55.5,6.2,"toolbox","Caja de herramientas",
-    "Llaves, martillo y taladro, cada uno en su hueco dibujado. Si falta una silueta, falta una herramienta: así lo controla Lucía."),
-  mFurnitureSpot("mueble-extintor-almacen",68.8,11.2,"extinguisher","Extintor del almacén",
-    "Extintor revisado y señalizado, sin cajas delante. Omar lo comprueba cada lunes: un extintor tapado es como no tenerlo."),
-  mFurnitureSpot("mueble-escudo-hospital",52.5,27.4,"shield","Escudo del hospital",
-    "El escudo del centro, con la estrella de los cinco sellos. Falta grabar el último nombre: podría ser el tuyo."),
-  mFurnitureSpot("mueble-sofa-hospital",38.3,36.6,"sofa","Sofá de espera",
-    "Aquí esperan las familias. La doctora Nora dice que un hospital tranquilo también cura: orden, calma y salidas libres."),
-  mFurnitureSpot("mueble-cama-hospital",39.5,31.6,"bed","Cama de observación",
-    "Cama preparada, con la manta térmica a mano. En el centro nadie espera tirado en el suelo: hay camas, botiquín y gente que sabe."),
-  mFurnitureSpot("mueble-casa-obra",3.8,10.6,"house","Caseta de obra",
-    "La caseta donde Paco guarda los planos. En la puerta, una foto antigua: el primer equipo del centro, con el antiguo Vigía en el centro."),
-  mFurnitureSpot("mueble-arbol-obra",29.9,9.4,"tree","Árbol de la obra",
-    "El único árbol de la Obra, protegido con una valla. Paco lo riega cada viernes: «Lo que se cuida, dura. Como las personas».")
-);

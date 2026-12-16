@@ -1,4 +1,6 @@
-
+/* js/mundo/sprites.js : sprites de Carlos + atlas pixel art propio.
+   OJO al separar en archivos: estas rutas se resuelven desde index.html
+   (raíz), por eso empiezan por la carpeta assets aunque el código viva en js/mundo/. */
 var MUNDO_SPRITE_SRC = {
   sheet:"assets/imagen-6305c9a0a3.webp",
   atlas:"assets/imagen-90661904b3.png",
@@ -204,7 +206,9 @@ function mundoHUD(){
   for(var i=0;i<MUNDO.maxHp;i++) hearts += i < MUNDO.hp ? "♥" : '<span class="off">♥</span>';
   mundoEls.hearts.innerHTML = hearts;
   mundoEls.seals.innerHTML = "★ Sellos <b>" + mundoSellos() + "/5</b>";
-  mundoEls.points.innerHTML = "Equipo <b>" + MUNDO.items.length + "/7</b> · Puntos <b>" + MUNDO.points + "</b>";
+  mundoRpgEnsure();
+  mundoEls.points.innerHTML = "Nv <b>" + mundoLevel() + "</b> · ⚙ <b>" + MUNDO.coins +
+    "</b> · ★ <b>" + mundoStarsGot() + "/12</b> · Equipo <b>" + MUNDO.items.length + "/7</b>";
   mundoEls.objective.textContent = mundoObjective();
   var z = mundoZoneAt(MUNDO.x, MUNDO.y);
   if(z) mundoEls.zone.textContent = z.name;
@@ -230,6 +234,8 @@ function mundoShowIntro(){
     'El antiguo Vigía lo evitó recorriendo cada zona y sellando cada riesgo. Hoy te toca a ti repetir su ruta: ' +
     'vestuarios, obra, taller, almacén, oficina y hospital. Habla con la gente, cumple misiones, aprueba los tests, ' +
     'cruza puentes sobre el agua y el metal fundido, y consigue los 5 sellos para tu certificado.</p>' +
+    '<p>Extra opcional: <b>laberintos, palancas, cofres secretos, 12 estrellas, encargos, ' +
+    'tienda de Teo (⚙), niveles e insignias</b> y eventos sorpresa.</p>' +
     '<div class="row"><button type="button" class="tut-btn next" id="mundoStart">▶ Empezar la aventura</button></div>' +
     '<p class="keys-help">PC: <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> o <kbd>WASD</kbd> andar · ' +
     '<kbd>E</kbd> hablar · <kbd>Esc</kbd> menú · <kbd>M</kbd> misiones · <kbd>F</kbd> pantalla completa<br>' +
@@ -238,6 +244,9 @@ function mundoShowIntro(){
   document.getElementById("mundoStart").addEventListener("click", function(){
     MUNDO.started = true;
     MUNDO.startedAt = Date.now();
+    mundoRpgEnsure();
+    MUNDO.eventAt = Date.now() + 90000;
+    MUNDO.flags.visita_vestuarios = true;
     mundoHideOverlay();
     playSound("success"); buzz(16);
     mundoStartMusic();
@@ -258,7 +267,7 @@ function mundoShowEnding(){
     'la estrella del escudo ya lleva tu nombre.</p>' +
     '<div class="stats"><span>Sellos <b>5/5</b></span><span>Equipo <b>' + MUNDO.items.length + '/7</b></span>' +
     '<span>Aciertos <b>' + MUNDO.correct + '</b></span><span>Puntos <b>' + MUNDO.points + '</b></span>' +
-    '<span>Tiempo <b>' + mins + ' min</b></span></div>' +
+    '<span>Tiempo <b>' + mins + ' min</b></span></div>' + mundoRpgStatsHTML() +
     '<div class="row"><button type="button" class="tut-btn next" id="mundoKeep">Seguir explorando</button>' +
     '<button type="button" class="tut-btn" id="mundoExit">Volver a Minijuegos</button></div></div>';
   mundoEls.overlay.classList.add("show");
