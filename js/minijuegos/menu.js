@@ -1,5 +1,4 @@
-/* js/minijuegos/menu.js + js/secciones/test-menu.js
-   ---- Minijuegos y Tipo test: mismo panel unificado ---- */
+
 function renderJuegos(){
   setHead("Minijuegos", screenMode.desc);
   renderGeneric(screenMode.options.map(function(o){ return o.lvl; }), function(o){
@@ -17,3 +16,5 @@ function renderTest(){
   });
   setOpt(0, false);
 }
+
+

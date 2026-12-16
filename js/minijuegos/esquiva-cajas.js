@@ -1,5 +1,4 @@
-/* js/minijuegos/esquiva-cajas.js
-   ---- Esquiva las cajas: reflejos con tu personaje ---- */
+
 var dodgeTimer = null, dodge = null;
 function renderDodge(){
   stopAnimTimers();
@@ -304,3 +303,5 @@ function vitalPaint(){
     stage.classList.toggle("saved", h >= 72);
   }
 }
+
+

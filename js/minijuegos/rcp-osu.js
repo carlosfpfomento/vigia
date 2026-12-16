@@ -1,5 +1,4 @@
-/* js/minijuegos/rcp-osu.js
-   ---- Minijuego RCP: círculos de ritmo ---- */
+
 var gamePhase = "modes", gameTimer = null;
 var G = null;
 function gameReset(mode){
@@ -522,3 +521,4 @@ function reflexTick(){
     }
   });
 }
+

@@ -1,4 +1,4 @@
-/* js/minijuegos/jefe-final.js */
+
 /* ============================================================
    JEFE FINAL: combate por turnos contra EL JEFE que examina.
    Pregunta de prevención/RCP -> si aciertas, le bajas la vida;
@@ -19,7 +19,7 @@ function bossShell(captionHTML, arenaHTML){
   optsEl.className = "opts opts-boss";
   optsEl.innerHTML =
     '<div class="boss-stage" id="bossStage">' +
-      '<img loading="lazy" decoding="async" class="boss-photo" id="bossPhoto" src="../../assets/imagen-14-23aa2b4f62.jpg" ' +
+      '<img loading="lazy" decoding="async" class="boss-photo" id="bossPhoto" src="assets/imagen-23aa2b4f62.jpg" ' +
         'alt="EL JEFE FINAL, la persona real que te examina" draggable="false">' +
       '<div class="boss-hud">' +
         '<div class="boss-bar"><b>★ El Jefe Final</b><div class="track">' +
@@ -27,7 +27,7 @@ function bossShell(captionHTML, arenaHTML){
         '<div class="boss-bar"><b>♥ Tu vida</b><div class="track">' +
           '<div class="fill player" id="playerHp" style="width:' + BOSS.playerHp + '%"></div></div></div>' +
       '</div>' +
-      '<img loading="lazy" decoding="async" class="boss-mini" src="../../assets/imagen-06-e5937ca3db.png" alt="Tu personaje, el Vigía" draggable="false">' +
+      '<img loading="lazy" decoding="async" class="boss-mini" src="assets/imagen-fee1036b3d.png" alt="Tu personaje, el Vigía" draggable="false">' +
       (arenaHTML || "") +
       '<div class="tut-caption">' + captionHTML + '</div>' +
     '</div>';
@@ -126,7 +126,7 @@ function bossDodge(){
     '<div class="boss-arena" id="bossArena">' +
       '<div class="boss-timer" id="bossTimerBar" style="width:100%"></div>' +
       '<div class="boss-heart" id="bossHeart" style="left:50%;top:72%">' +
-        '<img loading="lazy" decoding="async" src="../../assets/imagen-06-e5937ca3db.png" alt="Tu personaje" draggable="false"><span>♥</span></div>' +
+        '<img loading="lazy" decoding="async" src="assets/imagen-fee1036b3d.png" alt="Tu personaje" draggable="false"><span>♥</span></div>' +
     '</div>');
   var arena = document.getElementById("bossArena");
   var heart = document.getElementById("bossHeart");
@@ -240,3 +240,5 @@ function bossEnd(won){
   setOpt(1, false);
   retry.focus({preventScroll:true});
 }
+
+
