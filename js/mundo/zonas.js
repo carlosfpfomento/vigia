@@ -1,12 +1,14 @@
-/* ---------- js/mundo/zonas.js : mapa y zonas ---------- */
+
+
+
 var MUNDO_W = 98, MUNDO_H = 49;
 var MUNDO_ZONES = [
-  {id:"obra",       name:"La Obra",     x:0,  y:0,  w:32, h:24, floor:"#c9a877", alt:"#c2a06e", label:"rgba(90,58,20,.30)"},
-  {id:"taller",     name:"El Taller",   x:33, y:0,  w:32, h:24, floor:"#9fb4c4", alt:"#97acbd", label:"rgba(30,55,80,.30)"},
-  {id:"almacen",    name:"El Almacén",  x:66, y:0,  w:32, h:24, floor:"#b8a6c9", alt:"#b09ec2", label:"rgba(62,40,95,.30)"},
-  {id:"vestuarios", name:"Vestuarios",  x:0,  y:25, w:32, h:24, floor:"#a8c8b0", alt:"#a0c1a8", label:"rgba(25,80,45,.30)"},
-  {id:"hospital",   name:"El Hospital", x:33, y:25, w:32, h:24, floor:"#e8eef2", alt:"#e0e8ee", label:"rgba(160,30,45,.28)"},
-  {id:"oficina",    name:"La Oficina",  x:66, y:25, w:32, h:24, floor:"#e6d3a8", alt:"#e0ca9e", label:"rgba(110,80,20,.30)"}
+  {id:"obra",       name:"La Obra",     x:0,  y:0,  w:32, h:24, kind:"dirt",   floor:"#8a6a44", alt:"#7d6040", hi:"#a8855c", lo:"#5f452c", label:"rgba(255,240,200,.20)"},
+  {id:"taller",     name:"El Taller",   x:33, y:0,  w:32, h:24, kind:"metal",  floor:"#4c5a68", alt:"#455360", hi:"#6b7d8c", lo:"#303c46", label:"rgba(200,230,255,.18)"},
+  {id:"almacen",    name:"El Almacén",  x:66, y:0,  w:32, h:24, kind:"concrete",floor:"#5c5568", alt:"#544e60", hi:"#7a7288", lo:"#3a3546", label:"rgba(230,220,255,.18)"},
+  {id:"vestuarios", name:"Vestuarios",  x:0,  y:25, w:32, h:24, kind:"tile",   floor:"#3f6b58", alt:"#38604f", hi:"#5c8a72", lo:"#27473a", label:"rgba(210,255,230,.18)"},
+  {id:"hospital",   name:"El Hospital", x:33, y:25, w:32, h:24, kind:"hospital",floor:"#b9c8cc", alt:"#aebfc4", hi:"#e6f0f2", lo:"#7e969e", label:"rgba(160,30,45,.20)"},
+  {id:"oficina",    name:"La Oficina",  x:66, y:25, w:32, h:24, kind:"wood",   floor:"#8a5f3a", alt:"#7f5734", hi:"#a8794c", lo:"#5f3f24", label:"rgba(255,235,200,.18)"}
 ];
 /* Puertas en los muros que separan zonas; cada una pide un sello */
 var MUNDO_DOORS = [
@@ -54,7 +56,35 @@ var MUNDO_OBSTACLES = [
   /* Hospital */
   mObs(37,28,5,2.4,"bed","","#ffffff"), mObs(55,28,5,2.4,"bed","","#ffffff"),
   mObs(37,40,5,2.4,"bed","","#ffffff"), mObs(44,44,8,2,"desk","Recepción","#90caf9"),
-  mObs(58,35,4,3,"shelf","Medicinas","#ef9a9a")
+  mObs(58,35,4,3,"shelf","Medicinas","#ef9a9a"),
+  /* Exterior e interiores: casas, naturaleza y muebles */
+  mObs(2,7,3.6,2.8,"house","Caseta de obra"), mObs(29,6.6,1.8,2.2,"tree"),
+  mObs(28.2,16,2.2,1.4,"bush"), mObs(11.6,20.8,2.4,1.2,"flowers"), mObs(20.2,21.6,1.8,1.1,"rock"),
+  mObs(30,19.6,1,1.8,"lamp"), mObs(12.2,3.6,1.2,1.4,"barrel"), mObs(27.6,21.8,3.4,1,"fence"),
+  mObs(17,27,1.8,2.2,"wardrobe"), mObs(29.6,43.6,1,1.8,"lamp"),
+  mObs(61.8,7.8,1.1,1.5,"extinguisher"), mObs(34.2,2.8,1.3,2,"ladder"), mObs(62.4,19.6,1.4,1.2,"toolbox"),
+  mObs(94,9.6,1.4,1.6,"barrel"), mObs(67.2,9.8,1.4,1.6,"barrel"), mObs(94.4,19.4,1,1.8,"lamp"),
+  mObs(76,34,3.6,1.9,"sofa"), mObs(93.2,27.6,1.6,2,"wardrobe"),
+  mObs(36.6,33.6,3.4,1.8,"sofa"), mObs(62.2,27.6,1.1,1.5,"extinguisher")
+];
+
+var MUNDO_TERRAIN = [
+  {type:"water", x:1,  y:13, w:30, h:1.6, bridge:{x:14.4, y:12.8, w:3.2, h:2}, name:"canal de agua"},
+  {type:"lava",  x:34, y:13, w:30, h:1.6, bridge:{x:47.4, y:12.8, w:3.2, h:2}, name:"canal de metal fundido"},
+  {type:"water", x:67, y:13, w:30, h:1.6, bridge:{x:80.4, y:12.8, w:3.2, h:2}, name:"canal de agua"},
+  {type:"water", x:44, y:36.4, w:6, h:2.2, bridge:null, name:"fuente del hospital"}
+];
+function mundoInRect(x,y,r,pad){
+  pad = pad || 0;
+  return x > r.x-pad && x < r.x+r.w+pad && y > r.y-pad && y < r.y+r.h+pad;
+}
+/* Decoración con los sprites de Carlos (equipo en paredes y bancos) */
+var MUNDO_DECOR = [
+  {x:13.2,y:29.2,w:1.7,h:1.5,sprite:"chaqueta"}, {x:19.4,y:29.2,w:1.3,h:1.9,sprite:"pantalon"},
+  {x:24.8,y:32.6,w:1.5,h:0.8,sprite:"bota"}, {x:6.2,y:36.6,w:1.1,h:1.3,sprite:"escudo"},
+  {x:55.4,y:5.2,w:1.2,h:1.1,sprite:"casco"}, {x:41.6,y:18.2,w:1,h:1.4,sprite:"guanteDelante"},
+  {x:84.6,y:5.2,w:1.7,h:1.5,sprite:"chaquetaEspalda"}, {x:72.4,y:17.2,w:1.1,h:1.5,sprite:"guanteDetras"},
+  {x:79.6,y:37.6,w:1.2,h:1.1,sprite:"cascoLado"}, {x:50.6,y:29.4,w:1.1,h:1.4,sprite:"cabeza"}
 ];
 /* Peligros en el suelo: pisarlos quita vida */
 var MUNDO_HAZARDS = [
@@ -82,3 +112,4 @@ function mundoIsWallTile(tx,ty){
   }
   return true;
 }
+
