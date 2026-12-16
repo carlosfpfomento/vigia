@@ -1,5 +1,6 @@
 
-
+/* js/core/iconos.js
+   ================= Iconos SVG reutilizables ================= */
 var IC = {
   book:'<path d="M50 22C42 14 30 11 16 13v64c14-2 26 1 34 9 8-8 20-11 34-9V13c-14-2-26 1-34 9z" fill="#fff"/><path d="M50 22v64" stroke="#d90027" stroke-width="5"/><path d="M24 28c7-1 13 0 18 3M24 40c7-1 13 0 18 3M58 31c5-3 11-4 18-3M58 43c5-3 11-4 18-3" stroke="#d90027" stroke-width="4" stroke-linecap="round" fill="none"/>',
   heart:'<path d="M50 88S12 62 12 34a19 19 0 0 1 38-6 19 19 0 0 1 38 6c0 28-38 54-38 54z" fill="#fff"/><path d="M18 50h16l6-14 9 26 6-12h27" stroke="#5e35b1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',

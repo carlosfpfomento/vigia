@@ -1,4 +1,5 @@
-
+/* js/core/estado.js
+   ================= Estado y referencias ================= */
 var current = "teoria";
 var screenMode = null, view = "options", optIndex = 0, optEls = [], equipoTab = "menu";
 var menuEl = document.getElementById("menu");

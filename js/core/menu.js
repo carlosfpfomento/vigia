@@ -1,12 +1,15 @@
-
+/* js/core/menu.js
+   ================= Menú principal ================= */
 MODES.forEach(function(m){
   var b = document.createElement("button");
   b.type = "button";
-  b.className = "tile " + m.cls;
+  b.className = "tile " + m.cls + (m.img ? " has-photo" : "");
+  b.style.setProperty("--p1", m.c1);
+  b.style.setProperty("--p2", m.c2);
   b.setAttribute("aria-label", m.title + ". " + m.desc);
-  b.innerHTML = '<span class="shine"></span><span class="inner">' +
+  b.innerHTML = (m.img ? '<img class="tile-photo" src="' + m.img + '" alt="" decoding="async">' : '') +
+    '<span class="shine"></span><span class="inner">' +
     '<span class="tag">' + m.tag + '</span>' +
-    '<svg class="ico" viewBox="0 0 100 100" aria-hidden="true">' + m.icon + '</svg>' +
     '<h2>' + m.title + '</h2><p>' + m.desc + '</p></span>';
   b.style.setProperty("--i", MODES.indexOf(m));
   b.addEventListener("pointerenter", function(e){

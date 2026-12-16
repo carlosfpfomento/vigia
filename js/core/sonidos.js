@@ -1,4 +1,5 @@
-
+/* js/core/sonidos.js
+   ================= Sonidos de obra (WebAudio, sin archivos) ================= */
 var audioCtx = null, noiseBuf = null, masterGain = null;
 function audioOut(ctx){
   if(!masterGain){

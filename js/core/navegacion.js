@@ -1,4 +1,5 @@
-
+/* js/core/navegacion.js
+   ================= Pantalla de categoría ================= */
 function openScreen(m, startView){
   screenMode = m; view = startView || "options";
   if(m.id === "equipo" && !startView) equipoTab = "menu";
@@ -42,7 +43,7 @@ function closeScreen(){
 }
 function goBack(){
   if(!screenMode) return;
-  if(view === "tutorial" || view === "testflow" || view === "juego" || view === "boss" || view === "mundo" ||
+  if(view === "tutorial" || view === "testflow" || view === "juego" || view === "boss" || view === "mundo" || view === "minijuego" ||
      view === "muebles" || view === "personaje" || view === "ajustesbasicos" ||
      view === "rcpgame"){ view = "options"; }
   else if(screenMode.id === "equipo" && equipoTab !== "menu"){ equipoTab = "menu"; view = "options"; }
@@ -81,6 +82,7 @@ function renderView(focusFirst){
   else if(view === "muebles"){ renderMuebles(); }
   else if(view === "personaje"){ renderPersonaje(); }
   else if(view === "rcpgame"){ renderRcpGame(); }
+  else if(view === "minijuego"){ renderMini(); }
   else if(view === "person"){ renderPerson(); }
   else if(view === "prep"){ renderPrep(); }
   else if(view === "rcpinfo"){ renderRcpInfo(); }
@@ -118,14 +120,15 @@ function stagger(el, i){ el.classList.add("rise"); el.style.setProperty("--d", (
 function subPanel(o, i, tag, extraHTML, onClick, hero){
   var b = document.createElement("button");
   b.type = "button";
-  b.className = "opt subpanel";
+  b.className = "opt subpanel" + (o.img ? " has-photo" : "");
   b.dataset.title = o.t;
   b.dataset.desc = o.s;
   b.style.setProperty("--p1", hero ? "#ff2e4d" : screenMode.c1);
   b.style.setProperty("--p2", hero ? "#8f001b" : screenMode.c2);
-  b.innerHTML = '<span class="sp-inner">' +
+  b.innerHTML = (o.img ? '<img class="sp-photo" src="' + o.img + '" alt="" decoding="async">' : '') +
+    '<span class="sp-inner">' +
     '<span class="sp-tag">' + esc(tag) + '</span>' +
-    svgIcon(o.icon, "sp-ico") +
+    (o.img ? '' : svgIcon(o.icon, "sp-ico")) +
     '<span class="sp-text"><b>' + esc(o.t) + '</b><small>' + esc(o.s) + '</small></span>' +
     (extraHTML || '<span class="sp-go" aria-hidden="true">›</span>') +
     '</span>';

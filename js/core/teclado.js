@@ -1,4 +1,5 @@
-
+/* js/core/teclado.js
+   ================= Teclado ================= */
 document.addEventListener("keydown", function(e){
   var k = e.key;
   var intro = document.getElementById("equipoIntro");
@@ -11,7 +12,12 @@ document.addEventListener("keydown", function(e){
   if(screenMode){
     if(k === "Escape" && view === "mundo"){ mundoKeyDown(k, e); return; }
     if(k === "Escape"){ e.preventDefault(); if(typing) document.activeElement.blur(); goBack(); return; }
+    if(view === "minijuego"){ miniKey(k, e); return; }
     if(view === "tutorial"){
+      if(k === " "){
+        var rp = document.getElementById("rcpPress");
+        if(rp){ e.preventDefault(); if(!e.repeat) rp.click(); return; }
+      }
       if(k === "ArrowRight"){ e.preventDefault();
         var nb = document.getElementById("tutNext");
         if(nb && !nb.disabled) nb.click(); }

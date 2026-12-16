@@ -1,4 +1,4 @@
-
+/* js/core/rendimiento.js : pausa todo cuando la pestaña no se ve */
 document.addEventListener("visibilitychange", function(){
   document.body.classList.toggle("page-hidden", document.hidden);
   if(audioCtx){
