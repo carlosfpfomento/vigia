@@ -1,0 +1,30 @@
+/* ---- Pixel art exacto de Carlos (imágenes incrustadas) ---- */
+  .char-sprite img,.tut-guide img,.dodge-hero img{height:100%;width:auto;display:block;
+    image-rendering:pixelated}
+  /* Animación de caminar: hoja 4x4 (frente, izquierda, derecha, espalda) */
+  .walk-sheet{height:100%;aspect-ratio:190/351;margin:0 auto;
+    background-image:url(../assets/imagen-6305c9a0a3.webp);
+    background-size:400% 400%;background-repeat:no-repeat;
+    image-rendering:pixelated}
+  .taquilla{position:absolute;left:4%;bottom:13%;height:min(52%,430px);z-index:2;
+    image-rendering:pixelated;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+  .taquilla.open{transform:scale(1.04)}
+  .tarjeta-img{position:absolute;right:4.5%;bottom:34%;width:min(19%,210px);z-index:2;
+    image-rendering:pixelated;transform:rotate(5deg);animation:cardFloat 2.6s ease-in-out infinite;
+    }
+  .guantes{position:absolute;right:3.5%;bottom:14%;z-index:2;display:flex;gap:6px}
+  .guantes img{height:min(17dvh,140px);width:auto;image-rendering:pixelated;
+    }
+  .equip-panel{position:absolute;inset:0;z-index:12;display:none;padding:74px 18px 96px;
+    background:rgba(8,12,24,.92);backdrop-filter:blur(6px)}
+  .equip-panel.open{display:block}
+  .equip-panel h3{margin:0 0 14px;color:#fff;font-family:"Anton","Barlow Condensed",sans-serif;
+    font-weight:400;text-transform:uppercase;font-size:clamp(26px,4.6vmin,42px)}
+  .equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:calc(100% - 64px)}
+  .equip-item{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;min-height:0}
+  .equip-item img{max-height:72%;max-width:88%;width:auto;image-rendering:pixelated}
+  .equip-item b{color:#ffd54f;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.06em;text-align:center}
+
+  

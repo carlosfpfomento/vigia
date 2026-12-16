@@ -1,0 +1,265 @@
+/* ---- Minijuegos nuevos: mismo lienzo Smash, HUD y botones ---- */
+  .opts-mini{height:100%;min-height:0}
+  .mini{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;gap:10px}
+  .mini-hud{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;flex:0 0 auto}
+  .mini-hud>span{background:#14141f;color:#fff;font-weight:900;font-size:13.5px;
+    padding:9px 16px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);
+    display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .mini-hud b{color:#ffd54f}
+  .mini-hud .mini-time.low{background:#c40024}
+  .mini-bar{flex:1;min-width:130px;background:rgba(20,20,40,.18);position:relative;overflow:hidden;
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);min-height:38px}
+  .mini-bar i{position:absolute;inset:0;width:60%;background:linear-gradient(90deg,#00c2a8,#7dffbe);
+    transition:width .25s ease,background .25s}
+  .mini-bar.low i{background:linear-gradient(90deg,#e4002b,#ff8a7a)}
+  .mini-bar span{position:relative;z-index:1;display:block;text-align:center;font-size:11px;
+    font-weight:900;letter-spacing:.14em;color:#14141f;line-height:38px;text-transform:uppercase}
+  .mini-stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:4px;isolation:isolate;
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+    background:radial-gradient(120% 150% at 50% 0%,#43307e 0%,#1d1145 74%);
+    box-shadow:0 24px 52px rgba(20,20,40,.5)}
+  .mini-stage.memoria{background:radial-gradient(120% 150% at 50% 0%,#0d5c4d 0%,#04241f 76%)}
+  .mini-stage.heimlich{background:radial-gradient(120% 150% at 50% 0%,#7a2d00 0%,#2e1000 76%)}
+  .mini-stage>svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .mini-stage .animstage{position:absolute;inset:0;margin:0;clip-path:none;border-radius:0;box-shadow:none}
+  .mini-stage .anim-meta,.mini-stage .animcontrols,.mini-stage .dea-caps,.mini-stage .warn{display:none}
+  .mini-msg{position:absolute;z-index:9;left:50%;top:14px;transform:translateX(-50%);
+    max-width:calc(100% - 24px);text-align:center;white-space:normal;
+    background:rgba(8,10,22,.9);color:#fff;font-weight:900;font-style:italic;
+    font-size:clamp(16px,3vmin,24px);line-height:1.25;padding:12px 26px;
+    clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);
+    box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  .mini-msg b{color:#ffd54f}
+  .mini-msg.good{color:#7dffbe}.mini-msg.bad{color:#ff9d8a}
+  .mini-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex:0 0 auto;
+    padding-bottom:max(2px,var(--bottom-padding,0px))}
+  .mini-controls .game-btn{min-height:58px}
+  .mini-controls .game-btn:disabled{opacity:.4;cursor:default}
+  .mini-zones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:0 0 auto;width:100%}
+  .mini-zone{background:#14141f;color:#fff;font-weight:900;font-style:italic;text-transform:uppercase;
+    letter-spacing:.03em;padding:16px 10px;min-height:62px;font-size:clamp(13px,2.2vmin,17px);line-height:1.25;
+    clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+    box-shadow:0 10px 22px rgba(20,20,40,.35)}
+  .mini-zone b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+    background:#ffd54f;color:#3a2a00;margin-right:8px;font-size:16px}
+  .mini-zone.active{box-shadow:inset 0 0 0 3px #fff}
+  .mini-zone.wrong{animation:hotShake .3s ease;background:#8f001b}
+  .mini-zone.right{background:#0d7a55}
+  .dea-zone{cursor:pointer}
+  .dea-zone circle{transition:fill .15s}
+  .dea-zone:hover circle,.dea-zone:focus circle{fill:rgba(255,213,79,.55)}
+  .dea-padslot{transition:opacity .2s}
+  .mini-start{position:absolute;inset:0;z-index:12;display:grid;place-items:center;
+    background:rgba(10,10,26,.52);padding:18px}
+  .mini-start .card{background:#fff;color:#14141f;text-align:center;width:min(560px,100%);
+    padding:clamp(22px,4vmin,40px);
+    clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+    box-shadow:0 28px 60px rgba(0,0,0,.5)}
+  .mini-start h2{margin:0;font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;
+    text-transform:uppercase;font-size:clamp(30px,5.6vmin,50px);line-height:1}
+  .mini-start p{font-weight:800;color:#4c4c62;line-height:1.5;margin:12px 0 20px;
+    font-size:clamp(14.5px,2.4vmin,17.5px)}
+  .mini-judge{position:absolute;z-index:10;left:50%;top:42%;transform:translate(-50%,-50%);
+    pointer-events:none;font-family:"Anton","Barlow Condensed",sans-serif;
+    font-size:clamp(40px,8.5vmin,80px);color:#ffd54f;opacity:0;
+    text-shadow:0 4px 0 rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.5);white-space:nowrap}
+  .mini-judge.show{animation:judgePop .55s ease-out}
+  .mini-judge.good{color:#7dffbe}.mini-judge.bad{color:#ff8a7a}
+  /* Memoria de señales y EPI: cartas que giran */
+  .mem-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(3,1fr);gap:clamp(8px,1.6vmin,16px);
+    padding:clamp(12px,2.6vmin,28px)}
+  .mem-card{position:relative;min-height:0;padding:0;background:none;perspective:700px}
+  .mem-inner{position:absolute;inset:0;transition:transform .38s cubic-bezier(.3,.8,.3,1.15);
+    transform-style:preserve-3d}
+  .mem-card.up .mem-inner{transform:rotateY(180deg)}
+  .mem-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:6px;padding:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+    box-shadow:0 16px 32px rgba(0,0,0,.42)}
+  .mem-back{background:linear-gradient(150deg,#00c2a8,#00584c);color:#fff}
+  .mem-back::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 1.7px);
+    background-size:18px 18px}
+  .mem-back svg{width:min(46%,92px);height:auto;position:relative}
+  .mem-back b{position:relative;font-family:"Anton","Barlow Condensed",sans-serif;font-weight:400;
+    letter-spacing:.3em;font-size:clamp(13px,2.4vmin,20px)}
+  .mem-front{background:#fff;color:#14141f;transform:rotateY(180deg)}
+  .mem-front svg{height:min(62%,120px);width:auto;max-width:92%}
+  .mem-front b{font-style:italic;text-transform:uppercase;letter-spacing:.04em;
+    font-size:clamp(12px,2.3vmin,19px);line-height:1.15;text-align:center}
+  .mem-card.active .mem-face{box-shadow:inset 0 0 0 4px #ffd54f,0 16px 32px rgba(0,0,0,.42)}
+  .mem-card.done{pointer-events:none}
+  .mem-card.done .mem-front{background:#d9f7e8;box-shadow:inset 0 0 0 4px #00c2a8}
+  .mem-card.wrong .mem-inner{animation:hotShake .3s ease}
+  /* Heimlich: anillo de ritmo sobre el botón grande */
+  .heim-btn{position:relative;min-width:min(520px,92vw)}
+  .heim-btn .ring{position:absolute;inset:-7px;border:5px solid #ffd54f;opacity:0;pointer-events:none}
+  .heim-btn.beat .ring{animation:heimRing var(--beat,.85s) linear forwards}
+  @keyframes heimRing{from{opacity:0;transform:scale(1.22,1.5)}25%{opacity:1}to{opacity:1;transform:scale(1,1)}}
+  .heim-object{position:absolute;z-index:8;left:14px;top:14px;background:rgba(8,10,22,.88);color:#fff;
+    font-weight:900;padding:10px 16px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
+    font-size:13.5px}
+  .heim-object b{color:#ffd54f}
+  /* 7 minijuegos en móvil: filas cómodas sin texto cortado */
+  @media (max-width:720px){
+    .subgrid.count-7{gap:7px}
+    .count-7 .sp-text{margin-top:10px;max-width:calc(100% - 118px)}
+    .count-7 .sp-text b{font-size:17.5px;white-space:normal;line-height:1.05}
+    .count-7 .sp-text small{-webkit-line-clamp:1;font-size:11px}
+    .count-7 .sp-ico{width:52px}
+    .count-7 .sp-go{display:none}
+    .detail{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .animstage .warn{font-size:10.5px;padding:6px 10px;top:8px;right:8px}
+    .tut-visual .animstage .warn{top:52px;right:8px}
+    .seq-chips{top:54px;gap:6px}
+    .seq-chips span{font-size:11.5px;padding:8px 12px}
+    .tut-people{padding-bottom:188px}
+    .tut-person svg{height:min(19dvh,160px)}
+    .rcp-press{min-height:62px;padding:17px 20px}
+    .mini{gap:8px}
+    .mini-hud{gap:6px}
+    .mini-hud>span{font-size:11.5px;padding:7px 11px}
+    .mini-bar{min-width:104px;min-height:33px}
+    .mini-bar span{line-height:33px;font-size:10px}
+    .mini-msg{top:10px;font-size:15.5px;padding:10px 18px}
+    .mini-controls{gap:8px}
+    .mini-controls .game-btn{min-height:56px;flex:1}
+    .mini-controls .game-btn.big{flex:1.6}
+    .mini-zones{grid-template-columns:1fr 1fr;gap:8px}
+    .mini-zone{min-height:56px;padding:12px 8px;font-size:13px}
+    .mem-grid{gap:8px;padding:10px}
+    .mem-front b{font-size:11.5px}
+    .mem-back b{font-size:12px;letter-spacing:.18em}
+    .heim-object{left:8px;top:8px;font-size:11.5px;padding:8px 12px}
+    .game-result .card{padding:22px 18px}
+  }
+  @media (max-height:540px){
+    .mini-hud>span{padding:6px 12px;font-size:12px}
+    .mini-controls .game-btn{min-height:48px;padding:12px 24px}
+    .mini-zone{min-height:48px;padding:9px 8px}
+    .mem-front b{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rcp-press::after,.heim-btn.beat .ring{animation:none}
+    .mem-inner{transition:none}
+  }
+
+  /* Ajustes tras captura móvil: muñeco entero, sin huecos ni solapes */
+  .tut-person{min-width:0}
+  .tut-person svg{max-width:92%}
+  .tut-person small{text-align:center}
+  .seq-chips{top:64px;width:min(780px,calc(100% - 24px))}
+  @media (max-width:720px){
+    .tut-people{grid-template-columns:repeat(3,1fr);padding:56px 10px 190px}
+    .tut-person{padding:10px 4px}
+    .tut-person svg{height:auto;max-height:min(17dvh,150px);width:auto}
+    .tut-person b{font-size:14.5px;text-align:center;line-height:1.1}
+    .tut-person small{font-size:10.5px;line-height:1.25}
+    .tut-visual .animstage svg{transform:scale(1.22);transform-origin:50% 42%}
+    .game-stage svg.scene{transform:scale(1.14);transform-origin:50% 44%}
+    .seq-chips{top:106px;display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 20px)}
+    .seq-chips span{text-align:center}
+  }
+
+  /* ============================================================
+     css/secciones/rcp-fotos.css
+     Muñecos de entrenamiento fotorrealistas (assets/muneco-*.webp):
+     foto real ocupando todo el espacio de práctica, sin iconos feos.
+     ============================================================ */
+  .rcp-photo,.scene-photo{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 40%;display:block;background:#0d5c55}
+  .animstage .rcp-photo{transform-origin:50% 58%}
+  .animstage.playing .rcp-photo{animation:photoPress var(--beat,.545s) ease-in-out infinite}
+  .animstage.paused .rcp-photo{animation:none}
+  @keyframes photoPress{0%,100%{transform:scale(1.015)}45%{transform:scale(1.032) translateY(calc(var(--depth,6px)*.6))}}
+  .animstage .rcp-photo{transition:transform .09s ease-out}
+  .animstage.user-press .rcp-photo{animation:none;transform:scale(1.04) translateY(calc(var(--depth,6px)*.9))}
+  .game-stage .scene-photo{transform-origin:50% 58%}
+  .game-stage.standing .scene-photo{filter:saturate(.92) brightness(.96)}
+  .game-stage:not(.standing) .scene-photo{animation:photoPress var(--beat,.545s) ease-in-out infinite}
+  /* Selector de muñeco y paneles de persona: foto real */
+  .tut-person{overflow:hidden;padding:0 0 10px}
+  .tut-person img{width:100%;height:min(19dvh,158px);object-fit:cover;object-position:50% 32%;
+    display:block;border-radius:13px 13px 0 0;margin-bottom:8px}
+  .person-fig{width:min(88%,340px);height:62%;top:4%}
+  .person-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;
+    border-radius:12px;display:block;box-shadow:0 14px 26px rgba(0,0,0,.38)}
+  /* Paneles Smash con foto real de fondo y degradado para el texto */
+  .subpanel.has-photo .sp-photo{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 36%;z-index:0;display:block}
+  .subpanel.has-photo::before{z-index:1;background:
+    linear-gradient(0deg,rgba(8,8,20,.82) 0%,rgba(8,8,20,.34) 46%,rgba(8,8,20,.05) 72%),
+    linear-gradient(112deg,rgba(255,255,255,.20) 0%,transparent 40%)}
+  .subpanel.has-photo .sp-text{max-width:92%}
+  /* Objetivo Heimlich sobre la foto del muñeco */
+  .heim-overlay{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .heim-overlay svg{width:100%;height:100%;display:block}
+  .animstage.playing .heim-fist{animation:heimPush var(--beat,1.2s) ease-in-out infinite;transform-origin:50% 74%}
+  .animstage.user-press .heim-fist{animation:none;transform:translateY(-14px) scale(1.08)}
+  @keyframes heimPush{0%,100%{transform:translateY(8px)}45%{transform:translateY(-14px)}}
+  @media (max-width:720px){
+    .tut-person img{height:min(13.5dvh,112px)}
+    .person-fig{height:56%}
+    .rcp-photo,.scene-photo{object-position:50% 42%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .animstage.playing .rcp-photo,.game-stage:not(.standing) .scene-photo,
+    .animstage.playing .heim-fist{animation:none}
+  }
+
+  /* Paneles principales con foto real (sin iconos pegados) */
+  .tile .tile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    object-position:50% 38%;z-index:0;display:block}
+  .tile.has-photo::before{z-index:1;background:
+    linear-gradient(0deg,rgba(8,8,20,.84) 0%,rgba(8,8,20,.36) 48%,rgba(8,8,20,.04) 74%),
+    linear-gradient(150deg,color-mix(in srgb,var(--p1,#333) 52%,transparent),
+      color-mix(in srgb,var(--p2,#111) 62%,transparent));
+    background-size:auto,auto}
+  .tile.has-photo .shine{z-index:1}
+  .tile.has-photo .inner{z-index:2}
+  .tile.has-photo h2,.tile.has-photo p{text-shadow:0 3px 0 rgba(0,0,0,.42),0 10px 24px rgba(0,0,0,.5)}
+  .subpanel.has-photo .sp-photo{object-position:50% 38%}
+
+  /* Tutorial RCP: aviso y vital sin solapar pestañas ni contador de paso */
+  .tut-visual .animstage .warn{display:none}
+  .tut-visual .vital{top:112px;left:12px;z-index:9}
+  @media (max-width:720px){.tut-visual .vital{top:150px;left:8px}}
+
+  /* DEA en tutorial móvil: la foto ocupa el espacio, sin hueco muerto */
+  .animstage>svg{width:100%;height:100%;display:block}
+  @media (max-width:720px){
+    .tut-visual .dea-stage{background:radial-gradient(120% 120% at 50% 30%,#128076 0%,#0b4f4c 80%)}
+    .tut-visual .dea-stage svg{transform:scale(1.9);transform-origin:50% 46%}
+  }
+
+  @media (max-width:720px){.mini-stage svg.scene{transform:scale(1.75);transform-origin:50% 50%}}
+
+  .heim-object{top:auto;bottom:14px;left:14px}
+  @media (max-width:720px){.heim-object{top:auto;bottom:10px;left:8px}}
+
+  @media (max-width:720px){
+    .mundo-overlay{padding:10px}
+    .mundo-card{padding:16px;max-height:100%}
+    .mundo-card .star{font-size:34px}
+    .mundo-card h2{font-size:30px}
+    .mundo-card p{font-size:13.5px;line-height:1.45;margin-top:9px}
+    .mundo-sprites img{height:70px}
+    .mundo-sprites img.small{height:46px}
+    .mundo-card .row{margin-top:14px}
+    .mundo-card .keys-help{margin-top:10px}
+  }
+
+  /* Selector de muñeco: la foto llena la tarjeta y el nombre queda visible */
+  .tut-people .tut-person{display:flex;flex-direction:column;align-items:stretch;
+    justify-content:flex-start;text-align:center;min-height:0}
+  .tut-people .tut-person img{flex:1 1 auto;min-height:0;height:auto;width:100%}
+  .tut-people .tut-person b,.tut-people .tut-person small{flex:0 0 auto}
+  .mundo-card .mundo-missions{max-height:34dvh}
+
+  .subpanel.has-photo .sp-photo[src*="char-frente"]{object-fit:contain;object-position:50% 18%;
+    image-rendering:pixelated;background:linear-gradient(160deg,#0e5f56,#083b3a)}
+
+  .mini-stage{background:radial-gradient(120% 140% at 50% 0%,#128076 0%,#0b4f4c 78%)}
+
+  @media (min-width:721px){.tut-people{padding-bottom:262px}}

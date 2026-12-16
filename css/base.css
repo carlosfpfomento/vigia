@@ -1,6 +1,15 @@
 
-  
-  
+  /* ============================================================
+     VIGÍA · estructura de archivos destino (para separar luego):
+     css/base.css · css/menu.css · css/submenus.css · css/secciones/*.css
+     css/minijuegos/*.css · css/mundo/mundo.css · css/movil.css
+     js/core/*.js · js/secciones/*.js · js/minijuegos/*.js · js/mundo/*.js
+     Cada bloque de abajo lleva su archivo destino en el comentario.
+     RUTAS DE IMAGEN AL SEPARAR: en HTML y JS siempre carpeta assets + nombre
+     (se resuelven desde index.html, en la raíz); solo el CSS de css/
+     sube un nivel según su carpeta. Nunca subir niveles en JS.
+     ============================================================ */
+  /* css/base.css + css/menu.css */
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overscroll-behavior:none}
   body{margin:0;overflow:hidden;background:#e9e9ef;color:#14141f;

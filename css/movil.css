@@ -1,4 +1,7 @@
-
+/* css/movil.css
+     ============================================================
+     MÓVIL MÁS COMPACTO (mismo diseño, solo tamaños y espacios)
+     ============================================================ */
   @media (max-width:720px){
     .stage{padding:9px 11px 8px;gap:8px}
     header{min-height:40px}
@@ -164,3 +167,55 @@
     .mundo-dialog{padding:11px 18px 10px}
     .mundo-dialog p{font-size:15px}
   }
+
+  /* ============================================================
+     css/secciones/rcp-practica.css + css/minijuegos/nuevos.css
+     RCP: muñeco de prácticas enorme, texto mínimo, práctica primero.
+     Minijuegos nuevos: DEA contrarreloj, Memoria, Heimlich.
+     ============================================================ */
+  .screen[data-view="minijuego"] .screenfoot{display:none}
+  .screen[data-view="minijuego"] .sub{display:none}
+  /* Aviso de seguridad como chip sobre la escena: no roba altura */
+  .animstage .warn{position:absolute;z-index:6;top:10px;right:10px;left:auto;bottom:auto;
+    padding:7px 13px;background:rgba(8,10,22,.86);color:#ffe9a8;border-radius:99px;
+    font-size:11.5px;letter-spacing:.02em;max-width:min(78%,430px);text-align:center}
+  .tut-visual .animstage .warn{top:58px;right:12px;bottom:auto;left:auto}
+  /* Detalle: el muñeco manda, los pasos ocupan lo justo */
+  .detail{grid-template-columns:minmax(0,1.55fr) minmax(280px,.65fr);gap:14px}
+  .detail-steps{padding:clamp(14px,2.4vmin,24px)}
+  .detail-steps ol{gap:9px;margin-top:12px}
+  .detail-steps li{font-size:14.5px;line-height:1.42}
+  .anim-meta{margin-top:9px;gap:7px}
+  .anim-meta span{padding:8px 14px}
+  .animcontrols{margin-top:8px}
+  .animcontrols button{padding:13px 24px;font-size:14px;min-height:48px}
+  /* Compresión manual del usuario sobre el muñeco */
+  .animstage .press-hands,.animstage .chest-sink,.animstage .hand-shadow{
+    transition:transform .09s ease-out,opacity .09s ease-out}
+  .animstage.user-press .press-hands{transform:translateY(var(--depth,14px))}
+  .animstage.user-press .chest-sink{transform:translateY(calc(var(--depth,14px)*.72)) scaleY(.9)}
+  .animstage.user-press .hand-shadow{transform:scale(1.22);opacity:.55}
+  .animstage.manual{cursor:pointer;touch-action:manipulation}
+  /* Secuencia RCP en 4 chips sobre el muñeco (casi sin texto) */
+  .seq-chips{position:absolute;z-index:7;top:60px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(860px,calc(100% - 24px));
+    pointer-events:none}
+  .seq-chips span{background:rgba(8,10,22,.88);color:#fff;font-weight:900;font-style:italic;
+    text-transform:uppercase;letter-spacing:.04em;font-size:clamp(12px,2vmin,16px);
+    padding:10px 18px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+  .seq-chips b{color:#ffd54f;margin-right:7px}
+  /* Botón de práctica RCP grande y cómodo, con pulso al ritmo */
+  .rcp-press{position:relative;width:100%;margin-top:12px;padding:20px 28px;min-height:68px;
+    font-size:clamp(19px,3.4vmin,26px)}
+  .rcp-press::after{content:"";position:absolute;inset:0;border:4px solid #ffd54f;
+    opacity:0;pointer-events:none;animation:rcpPulse var(--beat,.545s) ease-out infinite}
+  @keyframes rcpPulse{0%{opacity:.95;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.045,1.16)}}
+  .rcp-press.done::after{animation:none}
+  .tut-caption .rcp-count{font-family:"Anton","Barlow Condensed",sans-serif;font-size:clamp(30px,5.4vmin,46px);
+    color:#ffd54f;line-height:1;margin-left:auto;white-space:nowrap}
+  .tut-caption .rcp-count small{font-size:.45em;color:#fff;letter-spacing:.06em}
+  /* Selector de muñecos: bustos de maniquí grandes */
+  .tut-person svg{height:min(38dvh,330px)}
+  .tut-people{padding-bottom:196px}
+
+  
