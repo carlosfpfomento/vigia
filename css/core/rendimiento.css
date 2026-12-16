@@ -1,0 +1,8 @@
+/* css/core/rendimiento.css : nada se anima en segundo plano */
+  body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{
+    animation-play-state:paused!important}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  }
+  body.calm *,body.calm *::before,body.calm *::after{
+    animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
