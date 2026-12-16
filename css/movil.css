@@ -1,0 +1,169 @@
+/* css/movil.css
+     ============================================================
+     MÓVIL MÁS COMPACTO (mismo diseño, solo tamaños y espacios)
+     ============================================================ */
+  @media (max-width:720px){
+    .stage{padding:9px 11px 8px;gap:8px}
+    header{min-height:40px}
+    .logo svg{width:38px;height:38px}
+    .brand .name{font-size:20px}
+    .brand small{font-size:9px}
+    .menu{gap:8px;padding:2px 5px}
+    .tile .inner{padding:10px 15px}
+    .tile .tag{top:8px;left:17px;font-size:8.5px;padding:3px 7px}
+    .tile h2{font-size:clamp(18px,5.2vw,24px)}
+    .t-teoria h2{font-size:clamp(46px,14.5vw,70px)}
+    .t-juegos h2{font-size:clamp(15px,4.5vw,20px)}
+    .t-equipo h2,.t-ajustes h2{font-size:17px}
+    .tile p{font-size:11.5px}
+    .t-teoria .ico{width:128px}
+    .t-rcp .ico{width:92px}
+    .t-juegos .ico,.t-test .ico{width:58px}
+    .t-equipo .ico,.t-ajustes .ico{width:58px}
+    footer{min-height:38px}
+    .desc{padding:8px 15px}
+    .screen{padding:9px 9px max(9px,var(--bottom-padding,0px))}
+    .back{padding:8px 15px;font-size:12px}
+    .screen h1{font-size:clamp(18px,5.4vw,26px);line-height:1.08;padding-top:3px}
+    .opts{margin-top:9px}
+    .screenfoot{margin-top:8px}
+    .subdesc{padding:8px 16px}
+    .subgrid{gap:8px;padding:2px 6px}
+    .sp-inner{padding:10px 17px 10px 21px}
+    .sp-tag{top:8px;left:21px;font-size:8.5px;padding:3px 7px}
+    .sp-text{margin-top:12px;max-width:calc(100% - 82px)}
+    .sp-text b{font-size:20px}
+    .sp-text small{font-size:11.5px}
+    .sp-ico{width:56px;right:11px}
+    .count-1 .sp-text b,.count-2 .sp-text b{font-size:29px}
+    .count-1 .sp-ico,.count-2 .sp-ico{width:100px}
+    .count-3 .sp-text b,.count-4 .sp-text b{font-size:23px}
+    .count-3 .sp-ico,.count-4 .sp-ico{width:70px;top:50%}
+    .count-7 .sp-text,.count-8 .sp-text{max-width:calc(100% - 132px)}
+    .count-7 .sp-text b,.count-8 .sp-text b{font-size:17px}
+    .tabs{gap:6px;margin-bottom:8px}
+    .tab{padding:8px 14px;font-size:11px}
+    .detail{gap:9px}
+    .detail-steps{padding:15px}
+    .detail-steps li{font-size:13.5px}
+    .anim-meta{gap:7px;margin-top:9px}
+    .anim-meta span{font-size:11px;padding:7px 11px}
+    .animcontrols{margin-top:8px}
+    .animcontrols button{padding:10px 16px;font-size:12.5px}
+    .tut-caption{padding:12px 17px 13px}
+    .tut-caption h2{font-size:22px}
+    .tut-caption p{font-size:14px}
+    .tut-actions{margin-top:10px}
+    .tut-btn{padding:11px 18px;font-size:13px}
+    .tut-btn.next{padding:12px 24px;font-size:15px}
+    .tut-choice{padding:11px 14px;font-size:14px}
+    .tut-top{top:10px}
+    .tut-chip{font-size:10.5px;padding:7px 11px}
+    .game-hud{bottom:132px}
+    .game-msg{bottom:180px}
+    .game-controls{gap:9px}
+    .game-btn{padding:13px 20px;font-size:13px}
+    .game-btn.big{padding:16px 34px;font-size:17px}
+    .vital{padding:7px 11px 7px 7px}
+    .vital-face{width:40px;height:40px}
+    .boss-arena{top:13%;height:36%}
+    .boss-bar{padding:7px 12px}
+    .people-split{gap:6px}
+    .ps-body{padding:10px 19px 17px;gap:11px}
+    .ps-avatar{width:48px;height:48px;font-size:19px}
+    .ps-body input{font-size:18px;padding:6px 11px;min-height:2.3rem}
+    .ps-body input.job{font-size:14px}
+    .docpanel .dhead{padding:12px 15px}
+    .docbody{padding:12px 14px 18px}
+    .basic-list{gap:8px}
+    .menu-picker{padding:11px 14px}
+    .mp-prev{width:72px;height:44px}
+    .char-controls{gap:6px;padding:0 8px}
+    .char-controls button{min-height:40px;font-size:10.5px}
+    .furn-controls button{padding:9px 13px;font-size:11.5px}
+    .gallery-tabs button{padding:8px 12px;font-size:11px}
+    body.menu-diag .tile h2,body.menu-diag .t-teoria h2{font-size:15px}
+    body.menu-diag .t-juegos h2{font-size:13px}
+    body.menu-mosaic .t-teoria h2{font-size:50px}
+    /* Mundo VIGÍA en móvil: cruceta + botón A cómodos */
+    .mundo-hud{top:7px;left:7px;right:7px;gap:6px;flex-wrap:wrap}
+    .mundo-chip{font-size:11.5px;padding:7px 11px}
+    .mundo-objective{order:5;flex-basis:100%;font-size:12.5px;padding:7px 13px}
+    .mundo-objective small{display:inline;margin-right:8px}
+    .mundo-prompt{bottom:158px;font-size:13px;padding:9px 18px}
+    .mundo-toast{top:118px;font-size:13.5px;padding:9px 20px}
+    .mundo-dialog{width:calc(100% - 16px);padding:13px 16px 11px;
+      bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mundo-dialog p{font-size:15px}
+    .mundo-choice{padding:11px 14px;font-size:14.5px}
+    .mundo-controls{display:block;position:absolute;inset:auto 0 0;z-index:9;pointer-events:none;
+      height:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mundo-dpad{position:absolute;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:138px;height:138px;pointer-events:auto}
+    .mundo-dpad button{position:absolute;width:46px;height:46px;border-radius:12px;
+      background:rgba(8,10,22,.72);border:2px solid rgba(255,255,255,.55);color:#fff;
+      font-size:19px;font-weight:900;display:grid;place-items:center;touch-action:none;
+      -webkit-user-select:none;user-select:none}
+    .mundo-dpad button:active,.mundo-dpad button.on{background:#ffd54f;color:#3a2a00}
+    .mundo-dpad .du{left:46px;top:0}.mundo-dpad .dd{left:46px;bottom:0}
+    .mundo-dpad .dl{left:0;top:46px}.mundo-dpad .dr{right:0;top:46px}
+    .mundo-abtn{position:absolute;right:16px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:78px;height:78px;border-radius:50%;pointer-events:auto;touch-action:none;
+      background:linear-gradient(150deg,#ff2e4d,#c40024);border:3px solid #fff;color:#fff;
+      font-family:"Anton","Barlow Condensed",sans-serif;font-size:30px;
+      box-shadow:0 12px 26px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none}
+    .mundo-abtn:active{transform:scale(.93)}
+    .mundo-card{padding:20px 18px}
+    .mundo-card p{font-size:14px}
+  }
+  @media (pointer:coarse) and (min-width:721px){
+    .mundo-controls{display:block;position:absolute;inset:auto 0 0;z-index:9;pointer-events:none;
+      height:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mundo-dpad{position:absolute;left:16px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:138px;height:138px;pointer-events:auto}
+    .mundo-dpad button{position:absolute;width:46px;height:46px;border-radius:12px;
+      background:rgba(8,10,22,.72);border:2px solid rgba(255,255,255,.55);color:#fff;
+      font-size:19px;font-weight:900;display:grid;place-items:center;touch-action:none;
+      -webkit-user-select:none;user-select:none}
+    .mundo-dpad button:active,.mundo-dpad button.on{background:#ffd54f;color:#3a2a00}
+    .mundo-dpad .du{left:46px;top:0}.mundo-dpad .dd{left:46px;bottom:0}
+    .mundo-dpad .dl{left:0;top:46px}.mundo-dpad .dr{right:0;top:46px}
+    .mundo-abtn{position:absolute;right:20px;bottom:calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:78px;height:78px;border-radius:50%;pointer-events:auto;touch-action:none;
+      background:linear-gradient(150deg,#ff2e4d,#c40024);border:3px solid #fff;color:#fff;
+      font-family:"Anton","Barlow Condensed",sans-serif;font-size:30px;
+      box-shadow:0 12px 26px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none}
+    .mundo-dialog{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mundo-prompt{bottom:158px}
+  }
+  /* Pantallas bajas (móvil en horizontal): todo más compacto */
+  @media (max-height:540px){
+    .stage{padding:7px 12px 6px;gap:7px}
+    header{min-height:36px}
+    .logo svg{width:34px;height:34px}
+    .brand .name{font-size:19px}
+    .brand small{display:none}
+    .menu{gap:8px}
+    .tile .inner{padding:9px 16px}
+    .t-teoria h2{font-size:clamp(40px,11vh,64px)}
+    footer{min-height:34px}
+    .desc{padding:7px 16px}
+    .screen{padding:7px 10px max(7px,var(--bottom-padding,0px))}
+    .back{padding:7px 14px;font-size:12px}
+    .screen h1{font-size:clamp(20px,6vh,32px)}
+    .screen .sub{display:none}
+    .opts{margin-top:7px}
+    .screenfoot{margin-top:7px}
+    .subgrid{gap:8px}
+    .sp-text b{font-size:clamp(18px,4.6vh,28px)}
+    .sp-text small{font-size:11.5px}
+    .tut-caption{padding:10px 18px 11px}
+    .tut-caption h2{font-size:22px}
+    .tut-caption p{font-size:14px;margin-top:4px}
+    .tut-actions{margin-top:9px}
+    .tut-btn{padding:10px 18px}
+    .tut-btn.next{padding:11px 26px}
+    .mundo-objective{display:none}
+    .mundo-dialog{padding:11px 18px 10px}
+    .mundo-dialog p{font-size:15px}
+  }
